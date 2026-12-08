@@ -1,0 +1,50 @@
+Below is the full text of a scientific paper and the parsed section fields extracted from it.
+
+Task:
+Determine whether the parsed fields appear CORRECTLY MAPPED from the full paper.
+You are auditing extraction quality, NOT answering a scientific question, and
+NOT judging study quality or relevance.
+
+Parsed fields:
+
+* title
+* abstract
+* introduction
+* methods
+* results
+* discussion_conclusion
+
+Answer "No" ONLY if you observe clear evidence of a parsing error:
+
+1. wrong section content,
+2. missing major section content that is present in the full paper,
+3. truncation that removes substantive content from a section,
+4. duplicated substantial text,
+5. shifted section boundaries,
+6. garbled or corrupted text.
+
+Do not penalize:
+
+* missing sections that are not present in the source paper,
+* equivalent section names, such as Materials and Methods,
+* short sections that match the full paper,
+* the fact that the input is a research paper rather than a question.
+
+Important:
+* The full paper text and/or section fields may themselves be truncated for this
+  audit prompt. Do not mark a section incorrect solely because the audit input
+  was truncated for length.
+* Do not rewrite, repair, or invent section text. Only judge the mapping.
+
+Full paper text:
+{full_paper_text}
+
+Parsed section fields:
+{parsed_sections_json}
+
+Respond ONLY with valid JSON:
+{{
+"Answer": "Yes" or "No",
+"Incorrect Sections": [],
+"Justification": "Brief explanation citing specific evidence"
+}}

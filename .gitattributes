@@ -1,0 +1,6 @@
+# Preserve verbatim historical prompt whitespace for reproduction.
+src/meta_screening/resources/development_exclusions_v2.json text eol=lf
+src/meta_screening/prompts/**/*.txt text eol=lf
+src/meta_screening/prompts/search_query_initial.txt whitespace=-blank-at-eol,-blank-at-eof
+src/meta_screening/prompts/search_query_broadening.txt whitespace=-blank-at-eol,-blank-at-eof
+src/meta_screening/prompts/scope_v2_evidence.txt whitespace=-blank-at-eol

@@ -1,0 +1,5 @@
+Based on the following meta-analysis paper title, generate a clear and concise research question that this paper likely addresses. Provide only the research question, nothing else.
+
+Title: {title}
+
+Research Question:

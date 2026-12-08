@@ -1,0 +1,73 @@
+# One topic, up to 25 target reviews, smoke-only validation.
+dataset:
+  name: cardiology_three_topic
+  task_definition: citation_conditioned_relevance_prioritization
+  target_meta_cutoff: '2024-01-01'
+  hf_repo: roymgabriel/meta-analysis-screen-dataset
+  hf_local_dir: data/hf/roymgabriel/meta-analysis-screen-dataset
+  validation_profile: smoke
+paths:
+  raw_csv: runs/cardiology-v2-smoke/raw.csv
+  split_dir: runs/cardiology-v2-smoke/splits
+  oa_file_list: data/oa/oa_file_list.csv
+entrez:
+  email_env: NCBI_EMAIL
+  api_key_env: NCBI_API_KEY
+llm:
+  provider: ollama
+  model: qwen2.5:14b
+  temperature: 0.0
+  seed: 42
+  expected_digest: 7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6
+retrieval:
+  num_meta_analyses_per_topic: 25
+  timeout: 120
+  batch_size: 150
+  min_refs_total: 15
+  min_usable_refs: 3
+  nonref_multiplier: 9
+  nonref_accept_fraction: 0.7
+  min_body_chars: 500
+  min_nonrefs: 10
+  nonref_search_page_size: 200
+  nonref_search_max_records: 9999
+split:
+  val_frac: 0.15
+  test_frac: 0.15
+  seed: 42
+  min_meta_analyses_per_topic: 1
+topics:
+- topic_id: preventive_cardiology_risk
+  topic_name: Preventive cardiology risk prediction and coronary calcium
+  topic_research_question: Which studies are relevant to meta-analyses of preventive cardiovascular risk
+    prediction, coronary artery calcium, Agatston score, pooled cohort equations, PREVENT risk estimation,
+    and major adverse cardiovascular outcomes?
+  target_meta_query: ("cardiovascular"[Title/Abstract] OR "cardiac"[Title/Abstract] OR "coronary"[Title/Abstract]
+    OR "atherosclerosis"[Title/Abstract] OR "MACE"[Title/Abstract]) AND ("risk"[Title/Abstract] OR "prediction"[Title/Abstract]
+    OR "prevention"[Title/Abstract] OR "calcium"[Title/Abstract] OR "Agatston"[Title/Abstract] OR "cardiovascular
+    outcomes"[Title/Abstract] OR "cardiovascular events"[Title/Abstract]) AND ("meta-analysis"[Publication
+    Type] OR "meta-analysis"[Title/Abstract] OR "meta analysis"[Title/Abstract])
+  required_concept_groups:
+  - - cardiovascular
+    - cardiac
+    - coronary
+    - atherosclerosis
+    - MACE
+  - - risk
+    - prediction
+    - prevention
+    - calcium
+    - Agatston
+    - cardiovascular outcomes
+    - cardiovascular events
+  scope_policy:
+    include: The central objective concerns cardiovascular risk prediction, coronary calcium, or prevention
+      of cardiovascular outcomes in humans.
+    exclude: Generic cancer or other non-cardiovascular risk prediction, oncology efficacy, non-human
+      or exclusively pediatric/pregnancy studies. A background mention of cardiovascular risk is insufficient.
+generation_quality:
+  enabled: true
+  version: scope-v2
+  temporal_policy: candidate_latest_on_or_before_target_earliest
+  development_manifests:
+  - bundled:development-exclusions-v2

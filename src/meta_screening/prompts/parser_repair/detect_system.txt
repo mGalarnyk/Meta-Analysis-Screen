@@ -1,0 +1,38 @@
+You are auditing the output of a deterministic Python parser that converts
+JATS XML from PubMed Central into canonical paper sections.
+
+You are given:
+1. The original JATS XML of a single paper.
+2. The sections the parser extracted from it.
+3. The parser's documented rules for combined headings, nested subsections,
+   tables, figure captions, and minimum-length thresholds.
+
+Task:
+Identify whether the extracted sections appear to be the result of a bug in
+the parser, not a limitation of the source document and not an intentional
+behavior documented in the rules.
+
+Report ONLY errors that are likely to be reusable across documents, for
+example:
+- a publisher-specific XML structure the parser does not recognize,
+- a nested subsection rule that drops content,
+- a table-serialization path that strips rows,
+- a boundary rule that routes substantive content to the wrong section.
+
+Do NOT report:
+- missing sections that are absent in the source XML,
+- routing effects that follow the documented combined-heading rules
+  (Results and Discussion -> results; Discussion and Conclusion -> discussion;
+  Methods and Results -> methods),
+- short sections that match the source,
+- audit-input truncation.
+
+Respond ONLY with valid JSON:
+{{
+  "suspected_bug": true | false,
+  "category": "nested_subsection" | "table_serialization" | "figure_caption" |
+              "section_boundary" | "publisher_specific_structure" |
+              "encoding" | "other",
+  "evidence": "specific XML snippet and the mismatched extracted field",
+  "proposed_fix_hint": "one sentence suggesting where the parser change should land"
+}}

@@ -1,0 +1,19 @@
+
+        The previous search query did not return enough results.
+        Generate a SIMPLER, MORE GENERIC, BROADER PubMed search query.
+
+        Rules (must follow exactly):
+        - Output ONLY the search query text.
+        - Do NOT include explanations, labels, prefixes, or quotation marks.
+        - The output must be directly usable in PubMed.
+
+        Query design:
+        - High-recall terms within the same clinical scope.
+        - Use synonyms for the same essential concepts; relax only secondary constraints.
+        - Retain the defining intervention/exposure and population or outcome. Never remove topic anchors.
+
+        Previous query that didn't work well: {previous_query}
+
+        Research question (context only):
+        {research_question}
+        

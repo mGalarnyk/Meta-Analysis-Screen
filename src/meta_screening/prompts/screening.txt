@@ -1,0 +1,59 @@
+You are screening candidates for a systematic review or meta-analysis.
+
+Below is a target systematic review or meta-analysis and a candidate paper.
+
+Task:
+Decide whether the candidate should be RETAINED in a smaller high-recall pool
+for a practitioner to screen for the target review. This is relevance
+prioritization, not final eligibility adjudication.
+
+Base the decision only on the candidate's fit to the target review. Do not
+assume any class prevalence or favor either label because of an expected
+positive rate.
+
+Target review:
+
+* Research question: {research_question}
+* Title: {target_meta_title}
+
+{candidate_label}
+{candidate_text}
+
+Answer "1" ONLY when the candidate is substantively useful for answering the
+target review's research question. A retained paper should do more than share
+a disease name or keyword. Useful retain reasons include:
+
+1. primary data on the same clinical question, exposure, intervention, or outcome,
+2. a directly relevant secondary analysis, method, or evidence synthesis that
+   could inform the review, or
+3. important clinical or methodological context that a careful screener would
+   keep for the target review.
+
+When only title and abstract are available, retain if the candidate appears to
+address the same population and intervention or exposure even if outcomes are
+incomplete. Short text is not a reason to exclude an on-question paper.
+
+When full text is available, longer text is not evidence of relevance. Do not
+retain merely because the paper is detailed, clinical, or biomedically adjacent.
+Retain when the text directly matches the central population and intervention,
+exposure, or clinical question, even if another eligibility detail is omitted.
+An omitted detail is different from evidence that the candidate is off-question.
+
+Answer "0" when any of the following are true:
+
+1. the paper is only topically or keyword-similar,
+2. the population, intervention/exposure, comparator, or outcome does not match,
+3. it is background material with no clear bearing on the target research question,
+4. the text provides no direct evidence of a match beyond broad topical overlap.
+
+Do not retain on the basis of:
+
+* mere topical overlap with the review title,
+* mention of the same disease, drug class, or organ system without addressing
+  the review-specific question,
+* generic methods papers that are not tied to the target question.
+
+Respond ONLY with valid JSON using exactly these keys:
+{{
+"label": 0 or 1
+}}

@@ -1,0 +1,162 @@
+# HF generation controls with portable paths and ordered parallel verification.
+dataset:
+  name: cardiology_three_topic
+  validation_profile: demo
+  task_definition: citation_conditioned_relevance_prioritization
+  target_meta_cutoff: '2024-01-01'
+  hf_repo: roymgabriel/meta-analysis-screen-dataset
+  hf_local_dir: data/hf/roymgabriel/meta-analysis-screen-dataset
+paths:
+  raw_csv: runs/cardiology-v2/raw.csv
+  split_dir: runs/cardiology-v2/splits
+  oa_file_list: data/oa/oa_file_list.csv
+entrez:
+  email_env: NCBI_EMAIL
+  api_key_env: NCBI_API_KEY
+llm:
+  provider: ollama
+  model: qwen2.5:14b
+  temperature: 0.0
+  seed: 42
+  expected_digest: 7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6
+retrieval:
+  num_meta_analyses_per_topic: 750
+  timeout: 120
+  batch_size: 150
+  min_refs_total: 15
+  min_usable_refs: 3
+  nonref_multiplier: 9
+  nonref_accept_fraction: 0.7
+  min_body_chars: 500
+  min_nonrefs: 10
+  nonref_search_page_size: 200
+  nonref_search_max_records: 9999
+split:
+  val_frac: 0.15
+  test_frac: 0.15
+  seed: 42
+  min_meta_analyses_per_topic: 3
+topics:
+- topic_id: preventive_cardiology_risk
+  topic_name: Preventive cardiology risk prediction and coronary calcium
+  topic_research_question: Which studies are relevant to meta-analyses of preventive cardiovascular risk
+    prediction, coronary artery calcium, Agatston score, pooled cohort equations, PREVENT risk estimation,
+    and major adverse cardiovascular outcomes?
+  target_meta_query: ("cardiovascular"[Title/Abstract] OR "cardiac"[Title/Abstract] OR "coronary"[Title/Abstract]
+    OR "atherosclerosis"[Title/Abstract] OR "MACE"[Title/Abstract]) AND ("risk"[Title/Abstract] OR "prediction"[Title/Abstract]
+    OR "prevention"[Title/Abstract] OR "calcium"[Title/Abstract] OR "Agatston"[Title/Abstract] OR "cardiovascular
+    outcomes"[Title/Abstract] OR "cardiovascular events"[Title/Abstract]) AND ("meta-analysis"[Publication
+    Type] OR "meta-analysis"[Title/Abstract] OR "meta analysis"[Title/Abstract])
+  required_concept_groups:
+  - - cardiovascular
+    - cardiac
+    - coronary
+    - atherosclerosis
+    - MACE
+  - - risk
+    - prediction
+    - prevention
+    - calcium
+    - Agatston
+    - cardiovascular outcomes
+    - cardiovascular events
+  scope_policy:
+    include: The central objective concerns cardiovascular risk prediction, coronary calcium, or prevention
+      of cardiovascular outcomes in humans.
+    exclude: Generic cancer or other non-cardiovascular risk prediction, oncology efficacy, non-human
+      or exclusively pediatric/pregnancy studies. A background mention of cardiovascular risk is insufficient.
+- topic_id: cardio_oncology
+  topic_name: Cardio-oncology and cancer therapy cardiovascular toxicity
+  topic_research_question: Which studies are relevant to meta-analyses of cardio-oncology, cancer therapy-related
+    cardiotoxicity, cardiovascular adverse events, heart failure, myocarditis, or major cardiovascular
+    outcomes in patients with cancer?
+  target_meta_query: ("cancer"[Title/Abstract] OR "oncology"[Title/Abstract] OR "chemotherapy"[Title/Abstract]
+    OR "radiotherapy"[Title/Abstract] OR "antineoplastic"[Title/Abstract] OR "anthracycline"[Title/Abstract]
+    OR "trastuzumab"[Title/Abstract] OR "immune checkpoint"[Title/Abstract] OR "cancer survivors"[Title/Abstract])
+    AND ("cardiovascular"[Title/Abstract] OR "cardiac"[Title/Abstract] OR "cardiotoxicity"[Title/Abstract]
+    OR "cardiomyopathy"[Title/Abstract] OR "myocarditis"[Title/Abstract] OR "heart failure"[Title/Abstract]
+    OR "coronary"[Title/Abstract] OR "arrhythmia"[Title/Abstract]) AND ("meta-analysis"[Publication Type]
+    OR "meta-analysis"[Title/Abstract] OR "meta analysis"[Title/Abstract])
+  required_concept_groups:
+  - - cancer
+    - oncology
+    - chemotherapy
+    - radiotherapy
+    - antineoplastic
+    - anthracycline
+    - trastuzumab
+    - immune checkpoint
+    - cancer survivors
+  - - cardiovascular
+    - cardiac
+    - cardiotoxicity
+    - cardiomyopathy
+    - myocarditis
+    - heart failure
+    - coronary
+    - arrhythmia
+  scope_policy:
+    include: The central objective connects cancer or cancer treatment to cardiovascular toxicity, cardiovascular
+      disease, cardiovascular monitoring or prevention in humans.
+    exclude: Cancer response, survival or biomarkers without a central cardiovascular endpoint. Respiratory
+      toxicity alone, general oncology, and non-human studies do not qualify.
+- topic_id: pharmacology
+  topic_name: Pharmacology drug safety and adverse drug reactions
+  topic_research_question: Which studies are relevant to meta-analyses of drug safety, adverse drug reactions,
+    drug-drug interactions, pharmacokinetics, and treatment-related adverse events across therapeutic
+    drug classes?
+  target_meta_query: ("drug"[Title/Abstract] OR "drugs"[Title/Abstract] OR "medication"[Title/Abstract]
+    OR "pharmacology"[Title/Abstract] OR "pharmacokinetics"[Title/Abstract] OR "pharmacodynamics"[Title/Abstract]
+    OR "pharmacovigilance"[Title/Abstract] OR "polypharmacy"[Title/Abstract] OR "statin"[Title/Abstract]
+    OR "anticoagulant"[Title/Abstract] OR "antibiotic"[Title/Abstract] OR "antidepressant"[Title/Abstract]
+    OR "opioid"[Title/Abstract] OR "chemotherapy"[Title/Abstract]) AND ("safety"[Title/Abstract] OR "adverse"[Title/Abstract]
+    OR "toxicity"[Title/Abstract] OR "toxicities"[Title/Abstract] OR "interaction"[Title/Abstract] OR
+    "interactions"[Title/Abstract] OR "pharmacokinetics"[Title/Abstract] OR "pharmacodynamics"[Title/Abstract]
+    OR "pharmacovigilance"[Title/Abstract] OR "polypharmacy"[Title/Abstract] OR "drug-induced"[Title/Abstract]
+    OR "hepatotoxicity"[Title/Abstract] OR "nephrotoxicity"[Title/Abstract]) AND ("meta-analysis"[Publication
+    Type] OR "meta-analysis"[Title/Abstract] OR "meta analysis"[Title/Abstract])
+  required_concept_groups:
+  - - drug
+    - drugs
+    - medication
+    - pharmacology
+    - pharmacokinetics
+    - pharmacodynamics
+    - pharmacovigilance
+    - polypharmacy
+    - statin
+    - anticoagulant
+    - antibiotic
+    - antidepressant
+    - opioid
+    - chemotherapy
+  - - safety
+    - adverse
+    - toxicity
+    - toxicities
+    - interaction
+    - interactions
+    - pharmacokinetics
+    - pharmacodynamics
+    - pharmacovigilance
+    - polypharmacy
+    - drug-induced
+    - hepatotoxicity
+    - nephrotoxicity
+  scope_policy:
+    include: Human drug safety, adverse drug reactions, medication interactions, pharmacokinetics or pharmacodynamics
+      must be central. Identifiable therapeutic agents and a pharmacological endpoint are required.
+    exclude: Exercise or screen-time dose-response, generic efficacy alone, diet or nutrition without
+      a pharmacological safety/interaction endpoint, and non-human studies. Supplements qualify only with
+      an explicit pharmacological safety, interaction or pharmacokinetic question; dose-response wording
+      alone is insufficient.
+generation_quality:
+  enabled: true
+  version: scope-v2
+  temporal_policy: candidate_latest_on_or_before_target_earliest
+  development_manifests:
+  - bundled:development-exclusions-v2
+
+# Throughput only: scientific prompts, model, decoding and gates remain unchanged.
+execution:
+  verification_workers: 4

@@ -1,0 +1,16 @@
+include .env.example environment.yml PROMPTS.md CITATION.cff
+include configs/*.yaml configs/release_exclusions.json
+include images/meta-screening-logo.png
+include src/meta_screening/queries/README.md
+recursive-include docs *.md
+recursive-include examples *.py
+recursive-include scripts *.py *.sh
+recursive-include tests *.py *.json
+recursive-include workflows *.py
+
+exclude .env .env.local doctor_report.json
+exclude oa_file_list.csv oa_pmid_to_pmcid.pkl oa_index_source.json oa_index_skipped.csv
+prune data
+prune runs
+prune .venv
+global-exclude *.py[cod]

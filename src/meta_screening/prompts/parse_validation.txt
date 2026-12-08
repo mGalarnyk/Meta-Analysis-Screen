@@ -1,0 +1,57 @@
+You are auditing the output of a programmatic parser that splits scientific
+papers into sections.
+
+You are given a paper's full text and the section fields the parser extracted
+from it. Determine whether the parse is correct.
+
+PARSED FIELDS:
+title, abstract, introduction, methods, results, discussion, conclusion, other
+
+The "other" field is a residual bucket for body content the parser could not
+map to a canonical section.
+
+FULL PAPER TEXT:
+{full_paper_text}
+
+PARSED SECTION FIELDS:
+{parsed_sections_json}
+
+Answer "No" only on clear evidence of one of these errors:
+1. Wrong section content: text from one section placed in a different one.
+2. Missing major section content: a section present in the paper is empty or
+   substantially incomplete in the parsed fields.
+3. Misrouted content: substantive text that belongs in a canonical section was
+   placed in "other" instead.
+4. Truncation: a section's text stops mid-sentence or mid-argument while the
+   full paper continues.
+5. Duplication: the same substantial passage appears in more than one field.
+6. Shifted boundaries: a section's text begins or ends at the wrong place.
+7. Garbled or corrupted text.
+
+Do NOT report an error for any of the following. These are intended parser
+behavior, not faults:
+
+- Sections genuinely absent from the source paper. Many papers have no separate
+  conclusion; concluding remarks folded into the discussion are correct.
+- Equivalent section names, such as "Materials and Methods" mapping to methods,
+  or "Background" mapping to introduction.
+- Combined headings routed by a fixed precedence rule: "Results and Discussion"
+  is assigned to results, "Discussion and Conclusion" to discussion, and
+  "Methods and Results" to methods. Content from the ceded section appearing in
+  the receiving field is correct.
+- Formatting markers: "#### Heading" for nested subsections, "[TABLE_START:...]"
+  and "[TABLE_END]" delimiting rendered tables, and "[Figure N: caption]" for
+  figure captions.
+- Very short sections that are short in the source paper.
+- Sections omitted because they fell below a minimum length threshold.
+
+Judge only what the parser did with the text it was given. Do not judge the
+paper's quality or completeness.
+
+Respond ONLY with valid JSON:
+{{
+  "answer": "Yes" or "No",
+  "incorrect_sections": [],
+  "severity": "none" | "minor" | "major",
+  "justification": "Brief explanation citing specific evidence from the paper"
+}}

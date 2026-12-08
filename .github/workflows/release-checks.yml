@@ -1,0 +1,117 @@
+name: Release checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -m pip install '.[dev,release,tokenizer]'
+      - run: python -m pytest -q
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distributions
+          path: dist/
+
+  wheel:
+    needs: build
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: '3.10'}
+          - {os: ubuntu-latest, python: '3.11'}
+          - {os: ubuntu-latest, python: '3.12'}
+          - {os: ubuntu-latest, python: '3.13'}
+          - {os: ubuntu-latest, python: '3.14'}
+          - {os: macos-latest, python: '3.12'}
+          - {os: windows-latest, python: '3.12'}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: distributions
+      - name: Install wheel and check public entry points outside a checkout
+        run: |
+          python -c "from pathlib import Path; import subprocess,sys; subprocess.check_call([sys.executable, '-m', 'pip', 'install', str(next(Path.cwd().glob('*.whl')))])"
+          python -m pip check
+          python -c "from importlib.resources import files; from meta_screening.cli import resolve_config_path; p=files('meta_screening.prompts'); assert p.joinpath('screening.txt').is_file(); assert resolve_config_path('bundled:smoke').is_file()"
+          meta-screening --version
+          meta-screening download --help
+          meta-screening prepare-inference --help
+          meta-screening screen --help
+          meta-screening build --help
+
+  public-artifacts:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      HF_TOKEN: ''
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --index-url https://pypi.org/simple/ --no-cache-dir meta-analysis-screen
+      - run: python -m pip check
+      - run: meta-screening --version
+      - run: meta-screening download --cohort nemotron --all-splits
+      - run: meta-screening download --cohort qwen --all-splits
+      - name: Check public source and manuscript links
+        run: |
+          python - <<'PY'
+          import requests
+          repo = "mGalarnyk/Meta-Analysis-LLMs"
+          api = f"https://api.github.com/repos/{repo}"
+          response = requests.get(api, timeout=30)
+          response.raise_for_status()
+          info = response.json()
+          assert not info["private"] and info["full_name"].casefold() == repo.casefold(), info["full_name"]
+          for path in ("docs/PROMPTS.md", "docs/DEMO.md", "CITATION.cff",
+                       "src/meta_screening/queries", "src/meta_screening/prompts/screening.txt"):
+              requests.get(f"{api}/contents/{path}", timeout=30).raise_for_status()
+          PY
+      - name: Check Viewer and both public configurations
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import requests
+          repo = "roymgabriel/meta-analysis-screen-dataset"
+          base = "https://datasets-server.huggingface.co"
+          counts = {"nemotron": (485, 122, 106), "qwen": (1591, 313, 283)}
+          split_names = ("train", "validation", "test")
+          for config, rows in counts.items():
+              path = Path("data/hf", repo, config, "download_report.json")
+              report = json.loads(path.read_text())
+              assert report["resolved_revision"] and report["release_schema_matches"]
+              actual = {Path(f["path"]).name: f["rows"] for f in report["files"]}
+              assert actual == {f"{split}_clean.parquet": count
+                                for split, count in zip(split_names, rows)}
+          response = requests.get(f"{base}/splits", params={"dataset": repo}, timeout=30)
+          response.raise_for_status()
+          expected = {(config, split) for config in counts for split in split_names}
+          found = {(item["config"], item["split"]) for item in response.json()["splits"]}
+          assert found == expected, found
+          for config, split in sorted(expected):
+              response = requests.get(f"{base}/first-rows",
+                                      params={"dataset": repo, "config": config, "split": split}, timeout=30)
+              response.raise_for_status()
+              assert response.json()["rows"], (config, split)
+          PY

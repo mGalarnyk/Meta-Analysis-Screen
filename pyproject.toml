@@ -1,0 +1,115 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meta-analysis-screen"
+version = "0.2.6"
+description = "Full-text, section-aware literature screening for systematic reviews and meta-analyses."
+readme = "docs/PACKAGE_OVERVIEW.md"
+requires-python = ">=3.10"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [
+  {name = "Roy M. Gabriel"},
+  {name = "Michael Galarnyk"},
+  {name = "Pranesh Sathish Kumar"},
+  {name = "Nattakorn Kittisut"},
+  {name = "Abanoub E. Abdelmalak"},
+  {name = "Marly van Assen"},
+  {name = "Carlo N. De Cecco"},
+  {name = "Sudheer Chava"},
+  {name = "Ali Adibi"},
+]
+keywords = [
+  "systematic review",
+  "meta-analysis",
+  "screening",
+  "biomedical NLP",
+  "PMC Open Access",
+  "LLM evaluation"
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "pandas>=2.0,<3.0",
+  "pyarrow>=15",
+  "requests>=2.31",
+  "httpx>=0.27,<1",
+  "filelock>=3.10",
+  "huggingface_hub>=0.23",
+  "biopython>=1.83",
+  "ollama>=0.6.0",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+tokenizer = ["transformers>=4.0", "jinja2>=3.1"]
+dev = ["pytest>=8.0"]
+release = ["build>=1.2", "twine>=6"]
+flyte = [
+  "flyte[tui]>=2.5,<3.0",
+  "flyteplugins-vllm>=2.0,<3.0",
+  "httpx>=0.28,<1.0",
+]
+# GPU screening (vLLM). Prefer Python 3.12+ on the cluster; 3.10 hits a
+# flashinfer typing bug under tensor parallel.
+gpu = [
+  "vllm>=0.22,<0.30",
+  "openai>=2.25",
+  "transformers>=4.57,<6",
+]
+
+[project.urls]
+Homepage = "https://github.com/mGalarnyk/Meta-Analysis-LLMs"
+Repository = "https://github.com/mGalarnyk/Meta-Analysis-LLMs"
+Issues = "https://github.com/mGalarnyk/Meta-Analysis-LLMs/issues"
+Dataset = "https://huggingface.co/datasets/roymgabriel/meta-analysis-screen-dataset"
+Documentation = "https://github.com/mGalarnyk/Meta-Analysis-LLMs/blob/main/docs/INFERENCE.md"
+Citation = "https://github.com/mGalarnyk/Meta-Analysis-LLMs/blob/main/CITATION.cff"
+
+[project.scripts]
+meta-screening = "meta_screening.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = [
+  "meta_screening",
+  "meta_screening.parse",
+  "meta_screening.parse.repair",
+  "meta_screening.prompts",
+  "meta_screening.prompts.parser_repair",
+  "meta_screening.queries",
+  "meta_screening.resources",
+]
+
+[tool.setuptools.package-data]
+"meta_screening.prompts" = ["*.txt"]
+"meta_screening.prompts.parser_repair" = ["*.txt"]
+"meta_screening.queries" = ["*.txt"]
+"meta_screening.resources" = ["*.json"]
+
+[tool.setuptools.data-files]
+"share/meta-analysis-screen" = [".env.example"]
+"share/meta-analysis-screen/configs" = ["configs/cardiology_three_topic.yaml", "configs/cardiology_smoke.yaml", "configs/cardiology_three_topic_v2_20260930.yaml"]
+"share/meta-analysis-screen/scripts" = [
+  "scripts/curate_release.py",
+  "scripts/export_hf_release.py",
+  "scripts/release_citations.py",
+  "scripts/validate_licenses.py",
+  "scripts/sample_debug_rows.py",
+]
+"share/meta-analysis-screen/configs/curation" = ["configs/release_exclusions.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

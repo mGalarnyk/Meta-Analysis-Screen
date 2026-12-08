@@ -1,0 +1,521 @@
+{
+  "reference_commit": "6610234464237e836040dcd1ea34b73185539d60",
+  "source": {
+    "pmid": "123",
+    "title": "C-reactive protein and coronary artery calcification meta-analysis.",
+    "abstract": "We synthesize human studies of C-reactive protein and coronary artery calcification."
+  },
+  "topic": {
+    "topic_id": "synthetic",
+    "scope_policy": {
+      "include": "Human cardiovascular studies.",
+      "exclude": "Non-human studies."
+    },
+    "required_concept_groups": [
+      [
+        "cardiovascular"
+      ],
+      [
+        "risk"
+      ]
+    ]
+  },
+  "profile": {
+    "question": "Does C-reactive protein relate to coronary artery calcification?",
+    "population": "humans",
+    "exposure": "C-reactive protein",
+    "outcome": "coronary artery calcification",
+    "query_groups": [
+      [
+        "C-reactive protein"
+      ],
+      [
+        "coronary artery calcification"
+      ]
+    ]
+  },
+  "candidate": {
+    "pmid": "456",
+    "title": "Human C-reactive protein and coronary artery calcification study.",
+    "abstract": "We enrolled human participants and measured C-reactive protein and coronary artery calcification.",
+    "methods": "Participants underwent clinical assessment.",
+    "results": "Clinical measurements were associated.",
+    "conclusion": "The human study supports further research."
+  },
+  "calls": [
+    {
+      "prompt_sha256": "d2cc5714f6e7acd7fcc6630cd58a49c445073a34bad8005053e30e30703ccebe",
+      "kwargs": {
+        "max_retries": 2,
+        "json_output": true,
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": [
+                "accept",
+                "reject",
+                "uncertain"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "maxItems": 8
+                }
+              },
+              "required": [
+                "target"
+              ],
+              "additionalProperties": false
+            },
+            "population": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "human",
+                    "mixed_human",
+                    "non_human",
+                    "uncertain"
+                  ]
+                },
+                "sentences": {
+                  "type": "array",
+                  "maxItems": 4,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              },
+              "required": [
+                "status",
+                "sentences"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "decision",
+            "reason",
+            "evidence",
+            "population"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "prompt_sha256": "dbda6b8a70f71b9bd17254bb68b4d78bd6f728f974a862e0dbc0a8b44a9743e9",
+      "kwargs": {
+        "max_retries": 2,
+        "json_output": true,
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "question": {
+              "type": "string"
+            },
+            "population": {
+              "type": "string"
+            },
+            "exposure": {
+              "type": "string"
+            },
+            "outcome": {
+              "type": "string"
+            },
+            "query_groups": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 3,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 5,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "question",
+            "population",
+            "exposure",
+            "outcome",
+            "query_groups"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "prompt_sha256": "19c19f99da90e2ed557bb8e3dbdd968b0ce6c35e3e751e355c0128694e271813",
+      "kwargs": {
+        "max_retries": 2,
+        "json_output": true,
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": [
+                "accept",
+                "reject",
+                "uncertain"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "maxItems": 8
+                }
+              },
+              "required": [
+                "target"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "decision",
+            "reason",
+            "evidence"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "prompt_sha256": "abd58df4f1e6d59f0f7712b54c147c761a6709b9b08f4710bbca91e548c0a928",
+      "kwargs": {
+        "max_retries": 2,
+        "json_output": true,
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": [
+                "accept",
+                "reject",
+                "uncertain"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "maxItems": 8
+                },
+                "candidate": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "maxItems": 8
+                }
+              },
+              "required": [
+                "target",
+                "candidate"
+              ],
+              "additionalProperties": false
+            },
+            "concepts": {
+              "type": "object",
+              "properties": {
+                "0": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "central",
+                        "background_only",
+                        "absent",
+                        "uncertain"
+                      ]
+                    },
+                    "sentences": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "maxItems": 4
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "sentences"
+                  ],
+                  "additionalProperties": false
+                },
+                "1": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "central",
+                        "background_only",
+                        "absent",
+                        "uncertain"
+                      ]
+                    },
+                    "sentences": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "maxItems": 4
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "sentences"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "0",
+                "1"
+              ],
+              "additionalProperties": false
+            },
+            "population": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "human",
+                    "mixed_human",
+                    "non_human",
+                    "uncertain"
+                  ]
+                },
+                "sentences": {
+                  "type": "array",
+                  "maxItems": 4,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              },
+              "required": [
+                "status",
+                "sentences"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "decision",
+            "reason",
+            "evidence",
+            "concepts",
+            "population"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "prompt_sha256": "352cc04904e7e2f37c20cf7e6e500adc09ad9f90be6e105aeb7d7bc7ff4c5c64",
+      "kwargs": {
+        "max_retries": 2,
+        "json_output": true,
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": [
+                "accept",
+                "reject",
+                "uncertain"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "maxItems": 8
+                },
+                "candidate": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5
+                  },
+                  "maxItems": 8
+                }
+              },
+              "required": [
+                "target",
+                "candidate"
+              ],
+              "additionalProperties": false
+            },
+            "concepts": {
+              "type": "object",
+              "properties": {
+                "0": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "central",
+                        "background_only",
+                        "absent",
+                        "uncertain"
+                      ]
+                    },
+                    "sentences": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 5
+                      },
+                      "maxItems": 4
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "sentences"
+                  ],
+                  "additionalProperties": false
+                },
+                "1": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "central",
+                        "background_only",
+                        "absent",
+                        "uncertain"
+                      ]
+                    },
+                    "sentences": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 5
+                      },
+                      "maxItems": 4
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "sentences"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "0",
+                "1"
+              ],
+              "additionalProperties": false
+            },
+            "population": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "human",
+                    "mixed_human",
+                    "non_human",
+                    "uncertain"
+                  ]
+                },
+                "sentences": {
+                  "type": "array",
+                  "maxItems": 4,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5
+                  }
+                }
+              },
+              "required": [
+                "status",
+                "sentences"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "decision",
+            "reason",
+            "evidence",
+            "concepts",
+            "population"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

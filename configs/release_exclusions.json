@@ -1,0 +1,29 @@
+{
+  "targets": {
+    "41730167": "Primary endpoint is postoperative delirium, outside the preventive cardiovascular risk topic.",
+    "42132299": "Pooled EPIC and UK Biobank analysis of participant data, without a systematic literature synthesis.",
+    "42669621": "Narrative overview of PMOS and the cardiovascular system that refers to other authors' systematic reviews."
+  },
+  "pairs": [
+    {
+      "target_meta_pmid": "39844258",
+      "pmid": "37145256",
+      "reason": "Selenium exposure study uses TyG-BMI as an outcome and does not assess observed incident cardiovascular disease."
+    },
+    {
+      "target_meta_pmid": "42371314",
+      "pmid": "33869068",
+      "reason": "Single-cohort time-to-treatment-failure analysis does not establish the comparative major cardiovascular outcome accepted by the scope verifier."
+    },
+    {
+      "target_meta_pmid": "42965402",
+      "pmid": "29805388",
+      "reason": "Study analyzes apolipoprotein B and triglycerides and mentions lipoprotein(a) in background; it does not investigate the target exposure and recurrent myocardial infarction."
+    },
+    {
+      "target_meta_pmid": "43000246",
+      "pmid": "37280576",
+      "reason": "Adult stroke study outside the target population of younger patients with acute coronary syndrome."
+    }
+  ]
+}

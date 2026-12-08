@@ -1,0 +1,118 @@
+You are an expert in systematic review methodology.
+
+Your task is to convert a systematic review's reported eligibility criteria
+into a structured screening profile, following the PICOS framework that
+underpins PRISMA-style eligibility specification (PRISMA 2020 item 5: specify
+the inclusion and exclusion criteria for the review).
+
+Use ONLY the supplied review text below. Do not use outside knowledge, do not
+draw on any memory of this review, and do not use the identities of the studies
+it included or cited. You are describing what this review was looking for, not
+what it found.
+
+REVIEW TITLE:
+{target_meta_title}
+
+REVIEW ABSTRACT:
+{target_meta_abstract}
+
+REVIEW METHODS / ELIGIBILITY TEXT:
+{target_meta_methods}
+
+(If the methods text is marked "not_available", work from the title and
+abstract alone and lower criteria_source_quality accordingly.)
+
+EXTRACTION RULES:
+
+1. Extract criteria that govern STUDY SELECTION, not the review's general
+   topic. "Statins and cardiovascular outcomes" is a topic. "Randomized trials
+   of statin therapy in adults without prior cardiovascular disease reporting
+   major adverse cardiac events at 12 months or longer" is a criteria set.
+
+2. Mark the provenance of every criterion:
+   - "explicit": the review text states it directly.
+   - "inferred": it is strongly implied by the stated question or objective,
+     but not stated as a criterion.
+   - "not_specified": the review text does not constrain it. Use this freely.
+     A partially specified profile is more useful than an invented one.
+
+3. Mark each criterion as essential or not:
+   - essential: true  means a candidate violating it cannot be included.
+   - essential: false means it is a preference or a soft constraint.
+   Criteria with source "explicit" are normally essential. Criteria with source
+   "inferred" are normally essential only if the review's question is
+   meaningless without them.
+
+4. Do not invent criteria. Do not import conventions from other reviews in the
+   same field. If this review does not restrict study design, say
+   "not_specified", even if similar reviews usually do.
+
+5. Record explicit exclusions separately, in the review's own terms.
+
+6. Record any criterion that does not fit the PICOS slots under "other".
+
+7. Set criteria_source_quality:
+   - "high": explicit eligibility criteria are stated in the supplied text.
+   - "medium": the abstract states the question and some constraints, but no
+     formal criteria section.
+   - "low": only the title and a thin abstract; most of the profile is
+     inferred or not_specified.
+
+Return only valid JSON:
+
+{{
+  "review_id": "{meta_id}",
+  "screening_question": "one sentence stating what a paper must be in order to be eligible for this review",
+  "criteria_source_quality": "high" | "medium" | "low",
+  "criteria": {{
+    "population": {{
+      "requirement": "string",
+      "source": "explicit" | "inferred" | "not_specified",
+      "essential": true | false
+    }},
+    "intervention_or_exposure": {{
+      "requirement": "string",
+      "source": "explicit" | "inferred" | "not_specified",
+      "essential": true | false
+    }},
+    "comparator": {{
+      "requirement": "string",
+      "source": "explicit" | "inferred" | "not_specified",
+      "essential": true | false
+    }},
+    "outcomes": {{
+      "requirement": "string",
+      "source": "explicit" | "inferred" | "not_specified",
+      "essential": true | false
+    }},
+    "study_design": {{
+      "requirement": "string",
+      "source": "explicit" | "inferred" | "not_specified",
+      "essential": true | false
+    }},
+    "setting": {{
+      "requirement": "string",
+      "source": "explicit" | "inferred" | "not_specified",
+      "essential": true | false
+    }},
+    "timing": {{
+      "requirement": "string",
+      "source": "explicit" | "inferred" | "not_specified",
+      "essential": true | false
+    }},
+    "report_type": {{
+      "requirement": "string",
+      "source": "explicit" | "inferred" | "not_specified",
+      "essential": true | false
+    }},
+    "other": [
+      {{
+        "criterion": "string",
+        "source": "explicit" | "inferred",
+        "essential": true | false
+      }}
+    ]
+  }},
+  "explicit_exclusions": ["string"],
+  "uncertainties": ["string"]
+}}

@@ -1,0 +1,16 @@
+
+        Generate a HIGH-RECALL PubMed search query.
+
+        Rules (must follow exactly):
+        - Output ONLY the search query text.
+        - Do NOT include explanations, labels, prefixes, or quotation marks.
+        - The output must be directly usable in PubMed.
+
+        Query design:
+        - High-recall concepts faithful to the actual review question.
+        - 2-4 high-level medical or research terms.
+        - Preserve the defining population, intervention/exposure, and outcome; expand using synonyms.
+
+        Research question (context only, do not restate):
+        {research_question}
+        

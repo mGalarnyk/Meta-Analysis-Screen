@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local credentials and configs
+.env
+.env.local
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Build artifacts and caches
+*.log
+*.tmp
+
+# Local datasets and build outputs. Publish only the named audit references.
+/data/*
+!/data/audit/
+/data/audit/*
+!/data/audit/manual-parsing-adjudication-template.csv
+!/data/audit/manual-parsing-audit-roy-25.md
+*.parquet
+*.arrow
+oa_pmid_to_pmcid.pkl
+oa_file_list.csv
+
+# Local setup reports and smoke builds
+doctor_report.json
+runs/
+/clip_logs/
+oa_index_source.json
+oa_index_skipped.csv
+
+# Temporary migration reference material
+generation-quality-v2-rc5-source.zip
+meta_screening_migration_codex_handoff.md
+MIGRATION_PARITY_AUDIT.md
+generation-quality-hf-source.zip
+generation-quality-hf-replay.tar.gz
+
+# Temporary owner-provided export verification files
+/SHA256SUMS
+/EXPORT_VERIFICATION.json
+/export_hf.py
+
+# Local workspace instructions and build scratch
+/AGENTS.md

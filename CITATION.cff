@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "meta-analysis-screen: A Full-Text, Section-Aware Toolkit and Dataset for Medical Literature Screening"
+type: software
+authors:
+  - family-names: Gabriel
+    given-names: Roy M.
+  - family-names: Galarnyk
+    given-names: Michael
+  - family-names: Sathish Kumar
+    given-names: Pranesh
+  - family-names: Kittisut
+    given-names: Nattakorn
+  - family-names: Abdelmalak
+    given-names: Abanoub E.
+  - family-names: van Assen
+    given-names: Marly
+  - family-names: De Cecco
+    given-names: Carlo N.
+  - family-names: Chava
+    given-names: Sudheer
+  - family-names: Adibi
+    given-names: Ali
+repository-code: "https://github.com/mGalarnyk/Meta-Analysis-LLMs"
+url: "https://pypi.org/project/meta-analysis-screen/"
+license: AGPL-3.0-only
