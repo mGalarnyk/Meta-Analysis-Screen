@@ -77,7 +77,7 @@ jobs:
         run: |
           python - <<'PY'
           import requests
-          repo = "mGalarnyk/Meta-Analysis-LLMs"
+          repo = "mGalarnyk/Meta-Analysis-Screen"
           api = f"https://api.github.com/repos/{repo}"
           response = requests.get(api, timeout=30)
           response.raise_for_status()
