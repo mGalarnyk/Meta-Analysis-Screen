@@ -34,7 +34,7 @@ INSTALLED_DEFAULT_CONFIG = (
 )
 DEFAULT_RAW = "data/cardiology_three_topic_raw.csv"
 DEFAULT_SPLIT_DIR = "data/cardiology_three_topic_splits"
-GITHUB = "https://github.com/mGalarnyk/Meta-Analysis-LLMs"
+GITHUB = "https://github.com/mGalarnyk/Meta-Analysis-Screen"
 PYPI = f"https://pypi.org/project/{DISTRIBUTION_NAME}/"
 
 

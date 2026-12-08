@@ -117,8 +117,8 @@ Clone the repository and create and activate the virtual environment from
 the checkout directory using the commands above.
 
 ```bash
-git clone https://github.com/mGalarnyk/Meta-Analysis-LLMs.git
-cd Meta-Analysis-LLMs
+git clone https://github.com/mGalarnyk/Meta-Analysis-Screen.git
+cd Meta-Analysis-Screen
 ```
 
 ```text

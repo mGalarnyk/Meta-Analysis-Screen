@@ -70,12 +70,12 @@ gpu = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/mGalarnyk/Meta-Analysis-LLMs"
-Repository = "https://github.com/mGalarnyk/Meta-Analysis-LLMs"
-Issues = "https://github.com/mGalarnyk/Meta-Analysis-LLMs/issues"
+Homepage = "https://github.com/mGalarnyk/Meta-Analysis-Screen"
+Repository = "https://github.com/mGalarnyk/Meta-Analysis-Screen"
+Issues = "https://github.com/mGalarnyk/Meta-Analysis-Screen/issues"
 Dataset = "https://huggingface.co/datasets/roymgabriel/meta-analysis-screen-dataset"
-Documentation = "https://github.com/mGalarnyk/Meta-Analysis-LLMs/blob/main/docs/INFERENCE.md"
-Citation = "https://github.com/mGalarnyk/Meta-Analysis-LLMs/blob/main/CITATION.cff"
+Documentation = "https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md"
+Citation = "https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/CITATION.cff"
 
 [project.scripts]
 meta-screening = "meta_screening.cli:main"

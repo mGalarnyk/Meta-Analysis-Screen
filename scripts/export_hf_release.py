@@ -235,7 +235,7 @@ license when reusing text.
 ## Load the data
 
 Download the three canonical Parquet files. Use the repository's
-[inference guide](https://github.com/mGalarnyk/Meta-Analysis-LLMs/blob/main/docs/INFERENCE.md)
+[inference guide](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md)
 to run the screening demo and compare text conditions on the same cohort.
 Record the exact Hub revision and the file checksums from `SHA256SUMS`.
 """

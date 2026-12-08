@@ -21,6 +21,6 @@ authors:
     given-names: Sudheer
   - family-names: Adibi
     given-names: Ali
-repository-code: "https://github.com/mGalarnyk/Meta-Analysis-LLMs"
+repository-code: "https://github.com/mGalarnyk/Meta-Analysis-Screen"
 url: "https://pypi.org/project/meta-analysis-screen/"
 license: AGPL-3.0-only

@@ -48,8 +48,8 @@ review-specific research question with a candidate paper from PubMed Central
 (PMC) Open Access and a citation label.
 
 [Python package](https://pypi.org/project/meta-analysis-screen/) ·
-[Source code](https://github.com/mGalarnyk/Meta-Analysis-LLMs) ·
-[Screening guide](https://github.com/mGalarnyk/Meta-Analysis-LLMs/blob/main/docs/INFERENCE.md) ·
+[Source code](https://github.com/mGalarnyk/Meta-Analysis-Screen) ·
+[Screening guide](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md) ·
 [Citation](#licensing-and-citation)
 
 ## Choose a cohort
@@ -97,7 +97,7 @@ print(sample["label"])
 
 The example pins the initial data revision. Use `qwen` for the second cohort.
 For local Parquet files and their checksums, see the
-[download instructions](https://github.com/mGalarnyk/Meta-Analysis-LLMs/blob/main/docs/DATASET.md#download-the-complete-bundle).
+[download instructions](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/DATASET.md#download-the-complete-bundle).
 
 ## Fields and labels
 
@@ -126,7 +126,7 @@ and candidate metadata from PubMed. It extracts sections from PMC JATS XML.
 Nemotron 3 Nano 30B and Qwen 2.5 14B generated the review questions and search
 profiles for their respective cohorts.
 Curation checks publication dates, citation matches, document overlap across
-splits, section completeness, and license terms. The [construction methodology](https://github.com/mGalarnyk/Meta-Analysis-LLMs/blob/main/docs/METHODOLOGY.md)
+splits, section completeness, and license terms. The [construction methodology](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/METHODOLOGY.md)
 describes the workflow and the role of the [Open Access lookup](oa/README.md).
 
 PMC coverage, section availability, and article licenses affect which papers
@@ -140,7 +140,7 @@ Each article retains its documented CC BY or CC0 terms and any separately
 credited third-party terms. See the [license](LICENSE) and the article
 attribution tables for [Nemotron](nemotron/article_attribution.csv) and
 [Qwen](qwen/article_attribution.csv). The Python package is available under
-[AGPL-3.0](https://github.com/mGalarnyk/Meta-Analysis-LLMs/blob/main/LICENSE).
+[AGPL-3.0](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/LICENSE).
 
 Cite the dataset and record the revision used.
 
