@@ -83,7 +83,7 @@ jobs:
           response.raise_for_status()
           info = response.json()
           assert not info["private"] and info["full_name"].casefold() == repo.casefold(), info["full_name"]
-          for path in ("docs/PROMPTS.md", "docs/DEMO.md", "CITATION.cff",
+          for path in ("docs/PROMPTS.md", "docs/INFERENCE.md", "CITATION.cff",
                        "src/meta_screening/queries", "src/meta_screening/prompts/screening.txt"):
               requests.get(f"{api}/contents/{path}", timeout=30).raise_for_status()
           PY

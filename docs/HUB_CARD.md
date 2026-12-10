@@ -66,8 +66,8 @@ The 122 validation pairs are saved to `benchmark/nemotron/validation_clean.parqu
 Add `--all-splits` for the full cohort or use `--cohort qwen` for the second
 cohort. Downloads run without a Hugging Face account or model server.
 
-[Inspect and export two candidates](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/DEMO.md#inspect-and-export-two-candidates) or
-[screen them with your model](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/DEMO.md#run-two-live-predictions).
+[Inspect the downloaded rows](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md#download-and-inspect-a-cohort) or
+[screen two candidates](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md#rehearse-on-validation).
 
 ## Cohorts and splits
 

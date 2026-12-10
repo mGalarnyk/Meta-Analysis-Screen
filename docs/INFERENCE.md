@@ -4,7 +4,6 @@
 commands below from your working directory.
 
 - [Download and inspect the benchmark](#download-and-inspect-a-cohort) to see the data.
-- [Reviewer quickstart](DEMO.md) for two real candidates, a CPU-only preview, and optional screening.
 - [Screen two validation rows](#rehearse-on-validation) to try a model.
 - [Build a small dataset](#build-a-small-dataset) to try retrieval and parsing.
 - [Generate with another Ollama model](#generate-with-another-ollama-model) to build a separate cohort.
@@ -29,19 +28,14 @@ SHA-256 hashes. Pass `--revision` with that commit to download the same files
 again. Nemotron contains 485 train, 122 validation, and 106 test pairs. Qwen
 contains 1,591 train, 313 validation, and 283 test pairs.
 
-Open Python and read the validation file with pandas.
+Export the validation rows to a spreadsheet-readable CSV.
 
-```python
-from pathlib import Path
-
-import pandas as pd
-
-cohort = Path("data/hf/roymgabriel/meta-analysis-screen-dataset/nemotron")
-validation = pd.read_parquet(cohort / "validation_clean.parquet")
-print(validation[["research_question", "title", "label"]].head(2).to_string(index=False))
+```bash
+meta-screening excel-preview --input data/hf/roymgabriel/meta-analysis-screen-dataset/nemotron/validation_clean.parquet
 ```
 
-Each row is one review–paper pair. Label `1` means the paper matched a checked
+Open `validation_clean_excel_preview.csv` next to the Parquet file. Each row is
+one review–paper pair. Label `1` means the paper matched a checked
 citation in the review. Label `0` means the paper was retrieved with no match
 in the checked references. These labels support citation prioritization for
 human screening. See the [dataset reference](DATASET.md) for split rules,
@@ -266,5 +260,4 @@ templates.
   timings and live-repeat results.
 - [Prompts](PROMPTS.md), [tokenization](TOKENIZATION.md), and
   [parser repair](PARSER_REPAIR.md) document individual pipeline components.
-- [Flyte screening](FLYTE2.md) covers cluster execution.
-  [Package release](PACKAGE_RELEASE.md) covers wheel verification and PyPI.
+- [Package release](PACKAGE_RELEASE.md) covers wheel verification and PyPI.

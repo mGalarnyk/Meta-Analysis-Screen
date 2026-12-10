@@ -2,7 +2,7 @@
 
 **A full-text, section-aware toolkit and dataset for medical literature screening**
 
-[Install](#set-up-your-environment) · [Reviewer quickstart](docs/DEMO.md) ·
+[Install](#set-up-your-environment) · [Usage guide](docs/INFERENCE.md) ·
 [Dataset](https://huggingface.co/datasets/roymgabriel/meta-analysis-screen-dataset) ·
 [Cite](#citation)
 
@@ -21,7 +21,7 @@ Open Access, and citation and split audits for new review topics.
 
 | I want to… | Start here | What you need |
 |---|---|---|
-| Inspect two real candidates | [Reviewer quickstart](docs/DEMO.md) | Base Python package |
+| Inspect benchmark rows | [Download and inspect a cohort](docs/INFERENCE.md#download-and-inspect-a-cohort) | Base Python package |
 | Try a screening model | [Screen two validation pairs](docs/INFERENCE.md#rehearse-on-validation) | Tokenizer and model server |
 | Build a dataset | [Run a small PubMed build](docs/INFERENCE.md#build-a-small-dataset) or [choose a generation model](docs/INFERENCE.md#generate-with-another-ollama-model) | Ollama, NCBI contact email, and PMC lookup |
 | Reproduce a run | [Build and evaluation artifacts](docs/INFERENCE.md#reproduction) | Pinned data, configuration, and model server |
@@ -71,8 +71,8 @@ meta-screening --version
 meta-screening download --cohort nemotron
 ```
 
-The download command saves the 122-row Nemotron validation split. Follow
-the [reviewer quickstart](docs/DEMO.md) to inspect sections and export two rows.
+The download command saves the 122-row Nemotron validation split.
+See [how to inspect the downloaded rows](docs/INFERENCE.md#download-and-inspect-a-cohort).
 For screening or dataset builds with token counts, install the tokenizer extra.
 
 ```bash

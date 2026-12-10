@@ -6,39 +6,66 @@ Compare how well language models prioritize papers using titles and abstracts,
 individual sections, or full text. Build new screening datasets from PubMed
 and PubMed Central (PMC) Open Access with the same toolkit.
 
-[Usage](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md) ·
+[User guide](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md) ·
 [Dataset](https://huggingface.co/datasets/roymgabriel/meta-analysis-screen-dataset) ·
 [Source](https://github.com/mGalarnyk/Meta-Analysis-Screen)
 
-## Quickstart
+## Install
 
 Use Python 3.10 or later. The package installs the `meta-screening` command.
 
 ```bash
 python -m pip install meta-analysis-screen
+```
+
+## Download the benchmark
+
+```bash
 meta-screening download --cohort nemotron --local-dir benchmark
 ```
 
-The 122 validation pairs are saved to `benchmark/nemotron/validation_clean.parquet`.
-Add `--all-splits` for the full cohort or use `--cohort qwen` for the second
-cohort. Follow the [reviewer quickstart](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/DEMO.md#inspect-and-export-two-candidates)
-to inspect document sections and export two candidate rows.
+Downloads the 122 Nemotron validation pairs. Add `--all-splits` for train,
+validation, and test, or use `--cohort qwen` for the second cohort.
 
-## Screen papers or build a dataset
+## Inspect the data
 
-Install the tokenizer extra for screening or a build that records token counts.
+```bash
+meta-screening excel-preview --input benchmark/nemotron/validation_clean.parquet
+```
+
+Open the generated `validation_clean_excel_preview.csv` to see review
+questions, candidate sections, and citation labels.
+
+## Screen two candidates
+
+For this example, start Ollama with `llama3:8b` and set up its matching
+tokenizer. [Screening setup](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md#rehearse-on-validation).
 
 ```bash
 python -m pip install "meta-analysis-screen[tokenizer]"
 ```
 
-- **Screen papers.** Use `meta-screening screen` with an OpenAI-compatible
-  model server. Choose `title_abstract`, `methods`, or `full_text` with
-  `--candidate-text-col`. [Screen two candidates](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/DEMO.md#run-two-live-predictions).
-- **Build a dataset.** Use `meta-screening generate` with an Ollama model tag
-  to create review questions, retrieve papers, and export sectioned Parquet
-  splits with audit reports.
-  [Build a dataset for a new topic](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md#configure-a-new-topic).
+```bash
+meta-screening screen \
+  --split-file benchmark/nemotron/validation_clean.parquet \
+  --split-name validation --candidate-text-col title_abstract \
+  --api-base http://127.0.0.1:11434/v1 --model llama3:8b \
+  --tokenizer meta-llama/Meta-Llama-3-8B-Instruct \
+  --max-context-tokens 4096 --no-batch-endpoint \
+  --limit 2 --out predictions.csv
+```
+
+Use `methods` or `full_text` as the candidate text column to try another view.
+
+## Build a small dataset
+
+Set up NCBI access, the PubMed Central Open Access lookup, and Ollama with
+`qwen2.5:14b`. [Build setup](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md#build-a-small-dataset).
+
+```bash
+meta-screening build --config bundled:smoke \
+  --output-dir runs/smoke-001 --num-per-topic 25
+```
 
 ## License
 
