@@ -10,9 +10,10 @@
 
 `meta-analysis-screen` is a configurable Python toolkit for systematic reviews
 and meta-analyses. Define a topic's PubMed query, retrieval limits, and scope
-rules in YAML. A compatible Ollama model generates review questions and search
-concepts. The builder retrieves PubMed records and PubMed Central (PMC) Open
-Access full text, extracts sections, and creates citation-labeled candidate
+rules in YAML. [Choose a compatible Ollama model](docs/GENERATION_ABLATION.md#choose-a-generation-model)
+to generate review questions and search concepts. The builder retrieves
+PubMed records and PubMed Central (PMC) Open Access full text, extracts
+sections, and creates citation-labeled candidate
 pools with publication-date and split checks. Release curation also checks
 identifiable references, section completeness, and article-level rights.
 

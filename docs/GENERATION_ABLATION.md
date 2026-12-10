@@ -115,3 +115,25 @@ reviews, eligible candidates, and split coverage. A successful run saves
 `generation.yaml`, `raw.csv`, the three `splits/*_clean.parquet` files,
 `splits/run_provenance.json`, and `splits/audit_report.json`. Run
 [release curation](HF_DATASET_CARD.md) before redistributing article text.
+
+### Choose a generation model
+
+Use the tag of a compatible Ollama model as the first argument to
+`meta-screening generate`. The tag overrides `llm.model` in the YAML, so
+you can reuse the same topic, query, and retrieval settings. Use `--pull`
+to download an Ollama model, or omit it for a model already listed by
+`ollama list`. Start each build in a new output directory.
+
+For example, use Nemotron 3 Nano with the same topic configuration.
+`--think off` disables thinking for this model.
+
+```bash
+meta-screening generate nemotron-3-nano:30b --pull --think off \
+  --config topic.yaml --output-dir runs/sleep-apnea-nemotron
+```
+
+The builder checks that the model can return valid structured JSON before
+retrieval. During a build, it also needs valid responses to the question,
+search-concept, and candidate verification prompts. Choose a model that
+fits your Ollama server. Pick the model for [screening](INFERENCE.md#rehearse-on-validation)
+separately through an OpenAI-compatible endpoint.

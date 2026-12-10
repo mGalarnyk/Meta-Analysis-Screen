@@ -102,6 +102,22 @@ meta-screening generate qwen2.5:14b --config topic.yaml \
   --output-dir runs/sleep-apnea
 ```
 
+### Choose a generation model
+
+Pass the tag of a compatible Ollama model to `meta-screening generate`.
+The model must return structured JSON for generating review questions and
+checking candidates. For example, reuse `topic.yaml` with Nemotron 3 Nano
+and save the new build to a separate directory.
+
+```bash
+meta-screening generate nemotron-3-nano:30b --pull --think off \
+  --config topic.yaml --output-dir runs/sleep-apnea-nemotron
+```
+
+`--pull` downloads the model through Ollama. Set the screening model
+separately through an OpenAI-compatible endpoint.
+[Model selection guide](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/GENERATION_ABLATION.md#choose-a-generation-model).
+
 ## License
 
 The code is available under [AGPL-3.0](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/LICENSE).
