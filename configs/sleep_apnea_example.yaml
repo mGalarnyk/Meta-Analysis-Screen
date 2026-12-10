@@ -1,0 +1,53 @@
+# Single-topic example. The search cap bounds target reviews, not candidate pairs.
+dataset:
+  name: sleep_apnea_example
+  task_definition: citation_conditioned_relevance_prioritization
+  target_meta_cutoff: '2024-01-01'
+  validation_profile: research
+paths:
+  raw_csv: runs/sleep-apnea/raw.csv
+  split_dir: runs/sleep-apnea/splits
+  oa_file_list: data/oa/oa_file_list.csv
+entrez:
+  email_env: NCBI_EMAIL
+  api_key_env: NCBI_API_KEY
+llm:
+  provider: ollama
+  model: qwen2.5:14b
+  temperature: 0.0
+  seed: 42
+retrieval:
+  num_meta_analyses_per_topic: 25
+  timeout: 120
+  batch_size: 150
+  min_refs_total: 15
+  min_usable_refs: 3
+  nonref_multiplier: 9
+  nonref_accept_fraction: 0.7
+  min_body_chars: 500
+  min_nonrefs: 10
+split:
+  val_frac: 0.15
+  test_frac: 0.15
+  seed: 42
+  min_meta_analyses_per_topic: 1
+topics:
+  - topic_id: sleep_apnea_cpap
+    topic_name: Positive airway pressure for obstructive sleep apnea
+    topic_research_question: How does positive airway pressure affect daytime sleepiness and sleep quality in adults with obstructive sleep apnea?
+    target_meta_query: >-
+      ("obstructive sleep apnea"[Title/Abstract] OR "obstructive sleep apnoea"[Title/Abstract] OR "OSA"[Title/Abstract])
+      AND ("positive airway pressure"[Title/Abstract] OR "CPAP"[Title/Abstract] OR "APAP"[Title/Abstract])
+      AND ("meta-analysis"[Publication Type] OR "meta-analysis"[Title/Abstract] OR "meta analysis"[Title/Abstract])
+    required_concept_groups:
+      - ["obstructive sleep apnea", "obstructive sleep apnoea", "OSA"]
+      - ["positive airway pressure", "CPAP", "APAP"]
+    scope_policy:
+      include: Studies in adults with obstructive sleep apnea that evaluate positive airway pressure as an intervention.
+      exclude: Central sleep apnea alone, pediatric-only studies, and studies without a positive airway pressure intervention.
+generation_quality:
+  enabled: true
+  version: scope-v2
+  temporal_policy: candidate_latest_on_or_before_target_earliest
+  development_manifests:
+    - bundled:development-exclusions-v2

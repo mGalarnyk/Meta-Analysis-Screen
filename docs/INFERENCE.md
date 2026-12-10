@@ -3,18 +3,21 @@
 [Set up your environment](../README.md#set-up-your-environment) first. Run the
 commands below from your working directory.
 
-- [Download and inspect the benchmark](#download-and-inspect-a-cohort) to see the data.
+- [Build a dataset for a new topic](#configure-a-new-topic) with a compatible Ollama model.
+- [Download and inspect the benchmark](#download-and-inspect-a-cohort) on CPU.
 - [Screen two validation rows](#rehearse-on-validation) to try a model.
-- [Build a small dataset](#build-a-small-dataset) to try retrieval and parsing.
-- [Generate with another Ollama model](#generate-with-another-ollama-model) to build a separate cohort.
+- [Reproduction and available artifacts](#reproduction) for evaluation and release procedures.
 
 ## Download and inspect a cohort
 
-Download the Nemotron train, validation, and test Parquet files. Substitute
-`qwen` for `nemotron` to use the separate Qwen cohort.
+Install from PyPI and download just the 122-pair Nemotron validation split.
+This step needs internet access and runs on CPU without a Hub account or
+model server.
 
-```text
-meta-screening download --cohort nemotron --all-splits
+```bash
+python -m pip install meta-analysis-screen
+meta-screening --version
+meta-screening download --cohort nemotron
 ```
 
 The files and `download_report.json` are saved under the cohort directory.
@@ -23,6 +26,7 @@ The files and `download_report.json` are saved under the cohort directory.
 data/hf/roymgabriel/meta-analysis-screen-dataset/nemotron/
 ```
 
+For every split, add `--all-splits`. Use `--cohort qwen` for the other cohort.
 The report records the resolved Hugging Face commit, row counts, and computed
 SHA-256 hashes. Pass `--revision` with that commit to download the same files
 again. Nemotron contains 485 train, 122 validation, and 106 test pairs. Qwen
@@ -40,6 +44,20 @@ citation in the review. Label `0` means the paper was retrieved with no match
 in the checked references. These labels support citation prioritization for
 human screening. See the [dataset reference](DATASET.md) for split rules,
 section fields, and the complete bundle with article attribution and licenses.
+
+To inspect just two pairs in Python, read the same Parquet file and compare
+the title and abstract with the Methods excerpt:
+
+```python
+import pandas as pd
+
+path = "data/hf/roymgabriel/meta-analysis-screen-dataset/nemotron/validation_clean.parquet"
+columns = ["research_question", "title", "label", "title_abstract", "methods"]
+for row in pd.read_parquet(path, columns=columns).head(2).itertuples(index=False):
+    print(row.research_question, row.title, f"Citation label {row.label}", sep="\n")
+    print("Title and abstract", row.title_abstract[:300], sep="\n")
+    print("Methods", row.methods[:300], sep="\n")
+```
 
 ## Rehearse on validation
 
@@ -85,6 +103,14 @@ use its served model ID, matching tokenizer, and context size.
 An endpoint must support chat completions with structured JSON output. A
 binary prediction may be present with an empty `score` if the endpoint does
 not return both label log probabilities.
+If the endpoint requires authentication, use `--api-key` with a value from
+your shell environment. A local tokenizer path also works. Gated tokenizer
+downloads require access and a read token.
+
+The generation model proposes questions and helps check candidate scope during
+construction. The screening endpoint scores candidate papers after generation.
+Parser and source validation use extraction and consistency checks. Optional
+model-based section spot checks are a separate workflow.
 
 ## Build a small dataset
 
@@ -132,8 +158,9 @@ and [tokenizer](../README.md#model-and-data-access) ready.
 meta-screening generate qwen2.5:14b --pull --output-dir runs/qwen-001
 ```
 
-Replace `qwen2.5:14b` with another Ollama model tag and choose a fresh output
-directory. Omit `--pull` if the model is already installed. For a bounded
+To try another Ollama model, choose a fresh output directory and check that it
+can return the required structured generation and verification responses.
+Omit `--pull` if the model is already installed. For a bounded
 Nemotron 3 Nano build, disable thinking to match the benchmark setting and
 leave the response budget available for the structured output:
 
@@ -160,27 +187,38 @@ with the completed run directory.
 
 ### Configure a new topic
 
-Copy [the bounded smoke configuration](../configs/cardiology_smoke.yaml) to
-`topic.yaml` in your build workspace. Edit the `topics` entry, including
-`topic_id`, `topic_name`, `topic_research_question`, `target_meta_query`,
-`required_concept_groups` and `scope_policy`. Retain the `smoke` validation
-profile for a small retrieval check.
+Save the [sleep apnea example YAML](../configs/sleep_apnea_example.yaml) as
+`topic.yaml` in your working directory. It searches for meta-analyses on
+positive airway pressure for obstructive sleep apnea. To adapt it, change the
+topic name, question, PubMed query, required concept groups, and scope rules.
+Set the review publication cutoff and retrieval limits in the same file.
 
-```text
-meta-screening doctor --config topic.yaml --skip-tokenizer
-meta-screening build --config topic.yaml --output-dir runs/topic-smoke --num-per-topic 25
+Install the tokenizer extra, start Ollama, and run `meta-screening init`
+to set your NCBI contact email and optional API key. Prepare the
+[PMC lookup](#choose-an-oa-index) and the
+[Llama 3 tokenizer](../README.md#model-and-data-access) used for export
+token counts. The example uses Qwen, separate from the primary Nemotron build.
+
+```bash
+ollama pull qwen2.5:14b
+meta-screening doctor --config topic.yaml
+meta-screening generate qwen2.5:14b --config topic.yaml --output-dir runs/sleep-apnea
 ```
 
-The bound limits target reviews searched for the topic. The number of candidate
-papers returned depends on the query and validation filters.
+The YAML caps the search at 25 target reviews. Yields depend on available
+reviews, eligible candidates, and split coverage. A successful run saves
+`generation.yaml`, `raw.csv`, the three `splits/*_clean.parquet` files,
+`splits/run_provenance.json`, and `splits/audit_report.json`. Run
+[release curation](HF_DATASET_CARD.md) before redistributing article text.
 
 ## Prepare the cohort
 
 For a controlled comparison, use the same review–paper pairs for every input
-condition within one cohort. This Bash example prepares the Nemotron files
-downloaded above. Use a new output directory for each comparison.
+condition within one cohort. Download all three splits and use a new output
+directory for each comparison.
 
 ```bash
+meta-screening download --cohort nemotron --all-splits
 split_dir=data/hf/roymgabriel/meta-analysis-screen-dataset/nemotron
 cohort=runs/inference-nemotron
 meta-screening prepare-inference --split-dir "$split_dir" --output-dir "$cohort" \
@@ -228,6 +266,9 @@ to fit the model. Check `input_tokens`, `candidate_truncated`, and parsed
 coverage in the prediction CSV. To screen budgeted excerpts, include
 `screening_evidence_2k`, `screening_evidence_4k`, or `screening_evidence_8k`
 when preparing and screening the cohort.
+The package provides stored and combined views such as `discussion_conclusion`.
+The manuscript's cumulative input sequence uses additional prepared
+conditions. It has no dedicated preset in the packaged CLI.
 
 `screen-metrics` produces a pooled summary. For review-level ranking metrics,
 group by target review and resolve tied scores independently of the release
@@ -240,12 +281,34 @@ revision, prompt hash, settings, and pair and review counts with the results.
 
 Record the dataset revision and file hashes from `download_report.json`.
 Use [the dataset release procedure](SETUP.md) for the paired generation and
-curation workflow. The scoring walkthrough above verifies the packaged
-client, its prompt, and candidate-level exports. Exact reproduction of the
-manuscript tables also requires the per-condition run configurations and
-review-macro PR-AUC implementation used for the reported results. The
-[screening prompt reference](PROMPTS.md#screening) describes the available
-templates.
+curation workflow. See the [screening prompt reference](PROMPTS.md#screening)
+for the packaged prompt and the separate justification template.
+
+To check the packaged metrics on CPU, use these saved Nemotron validation
+scores for [title and abstract](../examples/nemotron_validation_title_abstract_scores.csv)
+and [full text](../examples/nemotron_validation_full_text_scores.csv).
+Run from the repository root, or save both CSVs under `examples/`.
+
+```bash
+meta-screening screen-metrics \
+  examples/nemotron_validation_title_abstract_scores.csv \
+  examples/nemotron_validation_full_text_scores.csv \
+  --out-json validation-metrics.json
+```
+
+The scores are from a demonstration run of Llama 3.1 8B Instruct served
+in Ollama as `llama31-8k`, with a context limit of 8,192 tokens and
+prompt hash `249e572a27a20b51`. The 122 pair identities and labels match the
+published Nemotron validation file at revision
+`fa6d97477b610248d94664c923c7348e8a88b7ed`. The CSVs retain the two label
+log probabilities, derived scores, and truncation flags. They omit article
+text and free-form model responses. The archived run truncated 94 full-text
+inputs.
+
+This example recomputes pooled validation metrics. Exact reproduction of
+the submitted held-out tables requires the complete test predictions,
+per-condition run settings, and the manuscript's review-macro PR-AUC and
+table-generation code. Those artifacts are not available in this release.
 
 ## Troubleshooting and reference
 

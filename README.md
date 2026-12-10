@@ -1,19 +1,23 @@
-# meta-screening
+# meta-analysis-screen
 
-**A full-text, section-aware toolkit and dataset for medical literature screening**
+**Build full-text literature-screening datasets for user-defined biomedical topics.**
 
-[Install](#set-up-your-environment) · [Usage guide](docs/INFERENCE.md) ·
+[Build a dataset](docs/INFERENCE.md#configure-a-new-topic) · [Install](#set-up-your-environment) ·
 [Dataset](https://huggingface.co/datasets/roymgabriel/meta-analysis-screen-dataset) ·
 [Cite](#citation)
 
 <a name="overview"></a>
 
-Systematic reviewers may have thousands of candidate papers to screen, and
-abstracts can omit details about study design or outcomes. **meta-screening**
-lets evidence-synthesis and NLP researchers screen the same review–paper pairs
-using titles and abstracts, individual sections, or full papers. Its dataset
-builder combines PubMed retrieval, section parsing from PubMed Central (PMC)
-Open Access, and citation and split audits for new review topics.
+`meta-analysis-screen` is a configurable Python toolkit for systematic reviews
+and meta-analyses. Define a topic's PubMed query, retrieval limits, and scope
+rules in YAML. A compatible Ollama model generates review questions and search
+concepts. The builder retrieves PubMed records and PubMed Central (PMC) Open
+Access full text, extracts sections, and creates citation-labeled candidate
+pools with publication-date and split checks. Release curation also checks
+identifiable references, section completeness, and article-level rights.
+
+Choose the screening model independently. Compare titles and abstracts,
+individual or combined sections, and full papers on the same candidates.
 
 <a name="build-clean-and-reproduce"></a>
 
@@ -21,10 +25,10 @@ Open Access, and citation and split audits for new review topics.
 
 | I want to… | Start here | What you need |
 |---|---|---|
-| Inspect benchmark rows | [Download and inspect a cohort](docs/INFERENCE.md#download-and-inspect-a-cohort) | Base Python package |
-| Try a screening model | [Screen two validation pairs](docs/INFERENCE.md#rehearse-on-validation) | Tokenizer and model server |
-| Build a dataset | [Run a small PubMed build](docs/INFERENCE.md#build-a-small-dataset) or [choose a generation model](docs/INFERENCE.md#generate-with-another-ollama-model) | Ollama, NCBI contact email, and PMC lookup |
-| Reproduce a run | [Build and evaluation artifacts](docs/INFERENCE.md#reproduction) | Pinned data, configuration, and model server |
+| Build your own dataset | [Configure a new topic](docs/INFERENCE.md#configure-a-new-topic) | Compatible Ollama model, NCBI contact email, PMC lookup, and tokenizer |
+| Download and inspect the benchmark | [CPU-only quickstart](docs/INFERENCE.md#download-and-inspect-a-cohort) | Python and internet access |
+| Evaluate a screening model | [Screen two validation pairs](docs/INFERENCE.md#rehearse-on-validation) | Matching tokenizer and OpenAI-compatible model endpoint |
+| Repeat an evaluation workflow | [Reproduction and available artifacts](docs/INFERENCE.md#reproduction) | Pinned inputs and predictions, or an inference endpoint for a new run |
 
 The benchmark uses citation matches as relevance labels. Reviewers determine
 which studies meet their eligibility criteria.
@@ -36,7 +40,8 @@ which studies meet their eligibility criteria.
 The [Meta-Analysis Screening Dataset](https://huggingface.co/datasets/roymgabriel/meta-analysis-screen-dataset)
 contains 2,900 candidate–review pairs across preventive cardiology,
 cardio-oncology, and pharmacology. The primary Nemotron cohort has 713 pairs,
-and the Qwen generation-model ablation has 2,187 pairs.
+and the Qwen cohort has 2,187 pairs. These separately constructed cohorts
+illustrate the toolkit on three topics. Their review and candidate pools differ.
 
 <a name="quickstart"></a>
 

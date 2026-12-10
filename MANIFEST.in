@@ -4,6 +4,7 @@ include images/meta-screening-logo.png
 include src/meta_screening/queries/README.md
 recursive-include docs *.md
 recursive-include examples *.py
+include examples/nemotron_validation_*_scores.csv
 recursive-include scripts *.py *.sh
 recursive-include tests *.py *.json
 recursive-include workflows *.py

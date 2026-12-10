@@ -41,66 +41,96 @@ configs:
 
 # Meta-Analysis Screening Dataset
 
-**2,900 candidate–review pairs** for evaluating literature screening with
-titles and abstracts, individual sections, or full papers. The dataset covers
-preventive cardiology, cardio-oncology, and pharmacology. Each row pairs a
-review-specific research question with a candidate paper from PubMed Central
-(PMC) Open Access and a citation label.
+The open-source `meta-analysis-screen` toolkit built two separate cohorts
+for evaluating literature screening with titles and abstracts, individual
+sections, or full papers. Together they contain **2,900 review–paper rows**
+across preventive cardiology, cardio-oncology, and pharmacology. Each row
+pairs a review-specific research question with a candidate paper from PubMed
+Central (PMC) Open Access and a citation label.
 
 [Browse Nemotron](https://huggingface.co/datasets/roymgabriel/meta-analysis-screen-dataset/viewer/nemotron/validation) ·
 [Browse Qwen](https://huggingface.co/datasets/roymgabriel/meta-analysis-screen-dataset/viewer/qwen/validation) ·
 [PyPI package](https://pypi.org/project/meta-analysis-screen/) ·
 [Source code](https://github.com/mGalarnyk/Meta-Analysis-Screen)
 
+## Build a dataset for your own research topic
+
+Define a biomedical topic, PubMed query, retrieval limits, and scope rules
+in YAML. Choose a compatible Ollama model to generate review questions and
+search concepts. [Build a custom dataset](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md#configure-a-new-topic).
+
 ## Quickstart
 
 With Python 3.10 or later, install the package from PyPI and download the
-Nemotron validation split.
+122-pair Nemotron validation split at a pinned Hub revision.
 
 ```bash
 python -m pip install meta-analysis-screen
-meta-screening download --cohort nemotron --local-dir benchmark
+meta-screening download --cohort nemotron --local-dir benchmark \
+  --revision fa6d97477b610248d94664c923c7348e8a88b7ed
 ```
 
-The 122 validation pairs are saved to `benchmark/nemotron/validation_clean.parquet`.
-Add `--all-splits` for the full cohort or use `--cohort qwen` for the second
-cohort. Downloads run without a Hugging Face account or model server.
+The validation file is saved to `benchmark/nemotron/validation_clean.parquet`.
+Add `--all-splits` for train, validation, and test. Use `--cohort qwen` and
+the revision you want to evaluate to download the Qwen files. The
+`download_report.json` records the resolved commit and SHA-256 for each
+file. Downloads run without a Hugging Face account or model server.
 
 [Inspect the downloaded rows](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md#download-and-inspect-a-cohort) or
 [screen two candidates](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md#rehearse-on-validation).
 
 ## Cohorts and splits
 
-| Configuration | Train | Validation | Test | Total pairs | Target reviews |
-|---|---:|---:|---:|---:|---:|
-| [`nemotron`](https://huggingface.co/datasets/roymgabriel/meta-analysis-screen-dataset/viewer/nemotron) | 485 | 122 | 106 | 713 | 91 |
-| [`qwen`](https://huggingface.co/datasets/roymgabriel/meta-analysis-screen-dataset/viewer/qwen) | 1,591 | 313 | 283 | 2,187 | 206 |
+| Configuration | Split | Pairs | Target reviews | Unique candidate PMIDs | Uncited (0) | Cited (1) |
+|---|---|---:|---:|---:|---:|---:|
+| [`nemotron`](https://huggingface.co/datasets/roymgabriel/meta-analysis-screen-dataset/viewer/nemotron) | Train | 485 | 61 | 424 | 222 | 263 |
+| `nemotron` | Validation | 122 | 16 | 122 | 86 | 36 |
+| `nemotron` | Test | 106 | 14 | 105 | 63 | 43 |
+| `nemotron` | **Total** | **713** | **91** | **651** | **371** | **342** |
+| [`qwen`](https://huggingface.co/datasets/roymgabriel/meta-analysis-screen-dataset/viewer/qwen) | Train | 1,591 | 142 | 1,416 | 1,140 | 451 |
+| `qwen` | Validation | 313 | 33 | 305 | 219 | 94 |
+| `qwen` | Test | 283 | 31 | 278 | 178 | 105 |
+| `qwen` | **Total** | **2,187** | **206** | **1,999** | **1,537** | **650** |
 
 Use `nemotron` for the primary benchmark and `qwen` for the generation-model
-ablation. Each has its own review and candidate pool. Compare text inputs on
-the same pairs within a cohort. Counts by label and file checksums are in the
-[Nemotron manifest](nemotron/release_manifest.json) and
+ablation. The cohorts share 29 target review PMIDs, 179 candidate PMIDs, and
+151 review–paper pairs. Deduplicating across cohorts gives 268 target reviews
+and 2,471 candidate papers by PMID. Within each cohort, document identities stay in a
+single split, and every target review has both labels. Both cohorts' held-out
+documents are separate from all training documents. Compare text inputs on
+the same pairs within a cohort. Find per-topic counts and file hashes in the
+[Nemotron manifest](nemotron/release_manifest.json) and the
 [Qwen manifest](qwen/release_manifest.json).
 
 ## Fields and labels
 
-`label` is a string. `"1"` indicates a match in the target review's checked
-references. `"0"` indicates a topically related, temporally eligible candidate
-without such a match. Use citation labels to assess how well a model
-prioritizes candidates. Human reviewers determine study eligibility.
+`label` is a string. `"1"` marks a candidate PMID listed in the target
+review's saved PubMed reference links. `"0"` marks a topically related,
+temporally eligible candidate with no match in those links or in the
+identifiable references from the review's PMC bibliography. Use citation
+labels to assess candidate prioritization. Human reviewers determine study
+eligibility.
 
 | Fields | Contents |
 |---|---|
-| `target_meta_pmid`, `target_meta_title`, `topic_id`, `research_question` | Target review and screening context |
+| `target_meta_pmid`, `target_meta_title`, `target_meta_pub_date`, `topic_id`, `research_question` | Target review and screening context |
 | `title`, `abstract`, `introduction`, `methods`, `results`, `discussion`, `conclusion`, `other` | Candidate title and extracted sections |
 | `title_abstract`, `discussion_conclusion`, `full_text` | Combined inputs, including full text in source order |
-| `pmid`, `pmcid`, `doi`, `pub_date` | Candidate identifiers and publication date |
+| `pmid`, `pmcid`, `doi`, `pub_date`, `pub_date_precision` | Candidate identifiers and publication date metadata |
 
 The Parquet files contain 74 nullable string columns. Cast counts and flags
-as needed. The package's screening client supplies the review title, question,
-and selected text field. For example, `methods` supplies the stored methods
-text, while `title_abstract` supplies the combined title and abstract.
-Use `target_meta_pmid` to group rows for ranking.
+as needed, even when the viewer displays a count as a date. The date fields
+use `YYYY-MM-DD` strings. Candidate dates
+recorded at month or year precision use the first day of that period. Read
+`pub_date_precision` alongside `pub_date`. The target date records the
+earliest plausible publication date.
+
+Every row has text for the title, abstract, introduction, methods, results,
+discussion, conclusion, and full paper. The median lengths of
+`title_abstract` and `full_text` are 504 and 9,279 Llama 3 tokens in
+Nemotron, and 499 and 9,092 in Qwen. The screening client supplies the
+review title, question, and selected candidate text. Use `target_meta_pmid`
+to group rows for ranking.
 
 ## Construction and limitations
 
@@ -108,8 +138,12 @@ The builder retrieves target reviews published on or after January 1, 2024,
 and candidate metadata from PubMed. It extracts sections from PMC JATS XML.
 Nemotron 3 Nano 30B and Qwen 2.5 14B generated the review questions and search
 profiles for their respective cohorts.
-Curation checks publication dates, citation matches, document overlap across
-splits, section completeness, and license terms. The [construction methodology](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/METHODOLOGY.md)
+Curation checks citation matches, document overlap across splits, section
+completeness, and license terms. For both labels, the candidate's latest
+plausible publication date must fall on or before the review's earliest
+plausible publication date. This approximates availability by publication.
+The review's search end date can be earlier. The
+[construction methodology](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/METHODOLOGY.md)
 describes the workflow and the role of the [Open Access lookup](oa/README.md).
 
 PMC coverage, section availability, and article licenses affect which papers

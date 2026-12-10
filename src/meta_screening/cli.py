@@ -820,7 +820,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     p.set_defaults(func=cmd_init)
 
-    p = sub.add_parser("download", help="Download and verify the gated Hugging Face model splits; no NCBI/Ollama needed.")
+    p = sub.add_parser("download", help="Download and verify the public benchmark splits without NCBI or Ollama.")
     from meta_screening.download_dataset import add_arguments
     add_arguments(p)
     p.set_defaults(func=cmd_download)

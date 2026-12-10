@@ -1,7 +1,7 @@
 # Dataset
 
 Each row pairs a candidate paper with a systematic review or meta-analysis.
-Label 1 identifies a match in the target review’s saved PubMed bibliography.
+Label 1 identifies a match in the target review's checked references.
 Label 0 identifies a retrieved candidate with no match in the checked reference
 sources. These labels measure citation prioritization. Scientific inclusion
 requires human judgment.
@@ -11,6 +11,10 @@ requires human judgment.
 The ordered Parquet schema has 74 nullable-string fields. Each published
 cohort includes the files below. Use the dataset revision and file hashes to
 identify the cohort you evaluate.
+
+The Hub viewer may display date-like strings in fields such as `abstract_chars`
+or `title_abstract_chars`. These fields store character counts. Cast count and
+token fields to integers in your analysis and keep PMIDs as strings.
 
 | File | Purpose |
 |---|---|

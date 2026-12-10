@@ -17,6 +17,10 @@ install the `meta-screening` command and `meta_screening` import.
 The PyPI page uses [the package overview](PACKAGE_OVERVIEW.md) as its project
 description. Changes to that description appear with a new release.
 
+`0.2.6.post3` prepares the custom-topic guide, reviewer walkthrough, and
+canonical project links for PyPI. It preserves the dataset and screening
+implementation from `0.2.6`.
+
 <details>
 <summary>Archived review distributions</summary>
 

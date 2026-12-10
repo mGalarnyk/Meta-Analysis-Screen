@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "meta-analysis-screen"
-version = "0.2.6"
-description = "Full-text, section-aware literature screening for systematic reviews and meta-analyses."
+version = "0.2.6.post3"
+description = "Configurable, full-text literature-screening datasets for systematic reviews and meta-analyses."
 readme = "docs/PACKAGE_OVERVIEW.md"
 requires-python = ">=3.10"
 license = "AGPL-3.0-only"
@@ -26,7 +26,9 @@ keywords = [
   "meta-analysis",
   "screening",
   "biomedical NLP",
+  "PubMed",
   "PMC Open Access",
+  "Ollama",
   "LLM evaluation"
 ]
 classifiers = [
