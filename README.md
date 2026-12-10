@@ -34,6 +34,11 @@ individual or combined sections, and full papers on the same candidates.
 The benchmark uses citation matches as relevance labels. Reviewers determine
 which studies meet their eligibility criteria.
 
+## Reproduce the paper's results
+
+Use the [saved predictions and CPU evaluation script](reproducibility/paper/README.md)
+to regenerate Tables 3, 4, and 6 and the reported bootstrap intervals.
+
 <a name="dataset-link"></a>
 
 ## Benchmark

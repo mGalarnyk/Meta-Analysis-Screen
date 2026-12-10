@@ -260,6 +260,10 @@ revision, prompt hash, settings, and pair and review counts with the results.
 
 ## Reproduction
 
+Use the [paper reproduction guide](../reproducibility/paper/README.md) to
+recompute the submitted tables and bootstrap intervals from saved test
+predictions. It uses the paper's review-macro evaluation.
+
 Record the dataset revision and file hashes from `download_report.json`.
 Use [the dataset release procedure](SETUP.md) for the paired generation and
 curation workflow. See the [screening prompt reference](PROMPTS.md#screening)
@@ -286,12 +290,8 @@ log probabilities, derived scores, and truncation flags. They omit article
 text and free-form model responses. The archived run truncated 94 full-text
 inputs.
 
-This example recomputes metrics across pooled validation rows, including
-pooled WSS@95% when ranking scores are complete. The manuscript aggregates
-PR-AUC and workload metrics by review. Exact reproduction of its test tables
-would also require the complete test predictions, per-condition settings,
-and review-macro metric and table-generation code. Those artifacts are
-unavailable in this release.
+This example recomputes the packaged metrics across pooled validation rows,
+including pooled WSS@95% when ranking scores are complete.
 
 ## Troubleshooting and reference
 
