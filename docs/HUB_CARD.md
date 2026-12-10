@@ -41,23 +41,21 @@ configs:
 
 # Meta-Analysis Screening Dataset
 
-The open-source `meta-analysis-screen` toolkit built two separate cohorts
-for evaluating literature screening with titles and abstracts, individual
-sections, or full papers. Together they contain **2,900 review–paper rows**
+The Meta-Analysis Screening Dataset contains **2,900 review–paper pairs**
 across preventive cardiology, cardio-oncology, and pharmacology. Each row
-pairs a review-specific research question with a candidate paper from PubMed
-Central (PMC) Open Access and a citation label.
+includes a review question, a candidate paper from PubMed Central (PMC) Open
+Access, and a label recording whether the candidate matched a reference in
+the review. The paper is available as structured sections and as full text,
+so you can compare screening inputs on the same pairs.
+
+The Nemotron and Qwen cohorts were built independently with different
+models for generating review questions and search concepts. Their sets of
+reviews and candidate papers differ.
 
 [Browse Nemotron](https://huggingface.co/datasets/roymgabriel/meta-analysis-screen-dataset/viewer/nemotron/validation) ·
 [Browse Qwen](https://huggingface.co/datasets/roymgabriel/meta-analysis-screen-dataset/viewer/qwen/validation) ·
 [PyPI package](https://pypi.org/project/meta-analysis-screen/) ·
 [Source code](https://github.com/mGalarnyk/Meta-Analysis-Screen)
-
-## Build a dataset for your own research topic
-
-Define a biomedical topic, PubMed query, retrieval limits, and scope rules
-in YAML. Choose a compatible Ollama model to generate review questions and
-search concepts. [Build a custom dataset](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md#configure-a-new-topic).
 
 ## Quickstart
 
@@ -134,8 +132,9 @@ to group rows for ranking.
 
 ## Construction and limitations
 
-The builder retrieves target reviews published on or after January 1, 2024,
-and candidate metadata from PubMed. It extracts sections from PMC JATS XML.
+The `meta-analysis-screen` toolkit retrieves target reviews published on or
+after January 1, 2024, and candidate metadata from PubMed. It extracts
+sections from PMC JATS XML.
 Nemotron 3 Nano 30B and Qwen 2.5 14B generated the review questions and search
 profiles for their respective cohorts.
 Curation checks citation matches, document overlap across splits, section
@@ -150,6 +149,9 @@ PMC coverage, section availability, and article licenses affect which papers
 appear in the release. References without usable identifiers or titles can
 escape matching. Some reviews or candidates may have appeared in the training
 data of the generation or screening models.
+
+To build a dataset on another biomedical topic, see the
+[custom-topic guide](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md#configure-a-new-topic).
 
 ## Licensing and citation
 

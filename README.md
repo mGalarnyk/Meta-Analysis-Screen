@@ -25,10 +25,10 @@ individual or combined sections, and full papers on the same candidates.
 
 | I want to… | Start here | What you need |
 |---|---|---|
-| Build your own dataset | [Configure a new topic](docs/INFERENCE.md#configure-a-new-topic) | Compatible Ollama model, NCBI contact email, PMC lookup, and tokenizer |
 | Download and inspect the benchmark | [CPU-only quickstart](docs/INFERENCE.md#download-and-inspect-a-cohort) | Python and internet access |
-| Evaluate a screening model | [Screen two validation pairs](docs/INFERENCE.md#rehearse-on-validation) | Matching tokenizer and OpenAI-compatible model endpoint |
-| Repeat an evaluation workflow | [Reproduction and available artifacts](docs/INFERENCE.md#reproduction) | Pinned inputs and predictions, or an inference endpoint for a new run |
+| Screen papers | [Try screening two papers](docs/INFERENCE.md#rehearse-on-validation) | Matching tokenizer and OpenAI-compatible model endpoint |
+| Evaluate screening predictions | [Compute metrics from saved predictions](docs/INFERENCE.md#reproduction) | Prediction CSVs, including examples you can use on CPU |
+| Build your own dataset | [Configure a new topic](docs/INFERENCE.md#configure-a-new-topic) | Compatible Ollama model, NCBI contact email, PMC lookup, and tokenizer |
 
 The benchmark uses citation matches as relevance labels. Reviewers determine
 which studies meet their eligibility criteria.

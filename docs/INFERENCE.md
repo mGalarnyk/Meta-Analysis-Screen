@@ -101,8 +101,10 @@ candidate text.
 For a remote OpenAI-compatible server, set `--api-base` to its endpoint and
 use its served model ID, matching tokenizer, and context size.
 An endpoint must support chat completions with structured JSON output. A
-binary prediction may be present with an empty `score` if the endpoint does
-not return both label log probabilities.
+parsed `predicted_label` is binary. The client computes `score` from the
+log probabilities of labels `0` and `1` when both are available. The default
+prompt requests a label. A separate [justification template](../src/meta_screening/prompts/screening_justification.txt)
+documents the label-and-justification format.
 If the endpoint requires authentication, use `--api-key` with a value from
 your shell environment. A local tokenizer path also works. Gated tokenizer
 downloads require access and a read token.
@@ -187,11 +189,14 @@ with the completed run directory.
 
 ### Configure a new topic
 
-Save the [sleep apnea example YAML](../configs/sleep_apnea_example.yaml) as
-`topic.yaml` in your working directory. It searches for meta-analyses on
-positive airway pressure for obstructive sleep apnea. To adapt it, change the
-topic name, question, PubMed query, required concept groups, and scope rules.
-Set the review publication cutoff and retrieval limits in the same file.
+For a fresh build on the three benchmark topics, start from the
+[benchmark topic configuration](../configs/cardiology_three_topic.yaml).
+To see how to configure a different topic, save the
+[sleep apnea example YAML](../configs/sleep_apnea_example.yaml) as `topic.yaml`.
+It searches for meta-analyses on positive airway pressure for obstructive
+sleep apnea, a topic outside the published benchmark. Edit the topic name,
+question, PubMed query, required concept groups, and scope rules for your own
+topic. Set the review publication cutoff and retrieval limits in the same file.
 
 Install the tokenizer extra, start Ollama, and run `meta-screening init`
 to set your NCBI contact email and optional API key. Prepare the
@@ -282,7 +287,7 @@ revision, prompt hash, settings, and pair and review counts with the results.
 Record the dataset revision and file hashes from `download_report.json`.
 Use [the dataset release procedure](SETUP.md) for the paired generation and
 curation workflow. See the [screening prompt reference](PROMPTS.md#screening)
-for the packaged prompt and the separate justification template.
+for the packaged prompt.
 
 To check the packaged metrics on CPU, use these saved Nemotron validation
 scores for [title and abstract](../examples/nemotron_validation_title_abstract_scores.csv)
@@ -305,10 +310,12 @@ log probabilities, derived scores, and truncation flags. They omit article
 text and free-form model responses. The archived run truncated 94 full-text
 inputs.
 
-This example recomputes pooled validation metrics. Exact reproduction of
-the submitted held-out tables requires the complete test predictions,
-per-condition run settings, and the manuscript's review-macro PR-AUC and
-table-generation code. Those artifacts are not available in this release.
+This example recomputes metrics across pooled validation rows, including
+pooled WSS@95% when ranking scores are complete. The manuscript aggregates
+PR-AUC and workload metrics by review. Exact reproduction of its test tables
+would also require the complete test predictions, per-condition settings,
+and review-macro metric and table-generation code. Those artifacts are
+unavailable in this release.
 
 ## Troubleshooting and reference
 
