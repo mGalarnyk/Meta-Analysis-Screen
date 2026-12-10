@@ -2,7 +2,7 @@
 
 **Build full-text literature-screening datasets for user-defined biomedical topics.**
 
-[Build a dataset](docs/INFERENCE.md#configure-a-new-topic) · [Install](#set-up-your-environment) ·
+[Build a dataset](docs/GENERATION_ABLATION.md#configure-a-new-topic) · [Install](#set-up-your-environment) ·
 [Dataset](https://huggingface.co/datasets/roymgabriel/meta-analysis-screen-dataset) ·
 [Cite](#citation)
 
@@ -28,7 +28,7 @@ individual or combined sections, and full papers on the same candidates.
 | Download and inspect the benchmark | [CPU-only quickstart](docs/INFERENCE.md#download-and-inspect-a-cohort) | Python and internet access |
 | Screen papers | [Try screening two papers](docs/INFERENCE.md#rehearse-on-validation) | Matching tokenizer and OpenAI-compatible model endpoint |
 | Evaluate screening predictions | [Compute metrics from saved predictions](docs/INFERENCE.md#reproduction) | Prediction CSVs, including examples you can use on CPU |
-| Build your own dataset | [Configure a new topic](docs/INFERENCE.md#configure-a-new-topic) | Compatible Ollama model, NCBI contact email, PMC lookup, and tokenizer |
+| Build your own dataset | [Configure a new topic](docs/GENERATION_ABLATION.md#configure-a-new-topic) | Compatible Ollama model, NCBI contact email, PMC lookup, and tokenizer |
 
 The benchmark uses citation matches as relevance labels. Reviewers determine
 which studies meet their eligibility criteria.

@@ -15,7 +15,7 @@ cardio-oncology, and pharmacology. Download it to explore the data, screen
 its papers with a model of your choice, or use the same workflow to build a
 dataset for a different topic.
 
-[Build guide](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md#configure-a-new-topic) ·
+[Build guide](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/GENERATION_ABLATION.md#configure-a-new-topic) ·
 [Reviewer quickstart](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md#download-and-inspect-a-cohort) ·
 [Dataset](https://huggingface.co/datasets/roymgabriel/meta-analysis-screen-dataset) ·
 [Source](https://github.com/mGalarnyk/Meta-Analysis-Screen)
@@ -84,7 +84,7 @@ for a fresh build, or define a different biomedical topic by setting a PubMed
 query, scope rules, and retrieval limits in YAML. The topic needs enough
 eligible reviews and candidate papers with usable PMC Open Access full text.
 
-The [custom-topic guide](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md#configure-a-new-topic)
+The [custom-topic guide](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/GENERATION_ABLATION.md#configure-a-new-topic)
 uses sleep apnea to illustrate a new topic outside the benchmark. Install
 the tokenizer extra above, set your NCBI contact email, and prepare the PMC
 Open Access lookup. Then save the guide's example as `topic.yaml` and load

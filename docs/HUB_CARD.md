@@ -151,7 +151,7 @@ escape matching. Some reviews or candidates may have appeared in the training
 data of the generation or screening models.
 
 To build a dataset on another biomedical topic, see the
-[custom-topic guide](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md#configure-a-new-topic).
+[custom-topic guide](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/GENERATION_ABLATION.md#configure-a-new-topic).
 
 ## Licensing and citation
 

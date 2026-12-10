@@ -3,7 +3,7 @@
 [Set up your environment](../README.md#set-up-your-environment) first. Run the
 commands below from your working directory.
 
-- [Build a dataset for a new topic](#configure-a-new-topic) with a compatible Ollama model.
+- [Build a dataset for a new topic](GENERATION_ABLATION.md#configure-a-new-topic) with a compatible Ollama model.
 - [Download and inspect the benchmark](#download-and-inspect-a-cohort) on CPU.
 - [Screen two validation rows](#rehearse-on-validation) to try a model.
 - [Reproduction and available artifacts](#reproduction) for evaluation and release procedures.
@@ -187,34 +187,10 @@ meta-screening generate --resume --output-dir runs/qwen-001
 For a curated bundle, follow the [release curation steps](HF_DATASET_CARD.md)
 with the completed run directory.
 
-### Configure a new topic
+<a name="configure-a-new-topic"></a>
 
-For a fresh build on the three benchmark topics, start from the
-[benchmark topic configuration](../configs/cardiology_three_topic.yaml).
-To see how to configure a different topic, save the
-[sleep apnea example YAML](../configs/sleep_apnea_example.yaml) as `topic.yaml`.
-It searches for meta-analyses on positive airway pressure for obstructive
-sleep apnea, a topic outside the published benchmark. Edit the topic name,
-question, PubMed query, required concept groups, and scope rules for your own
-topic. Set the review publication cutoff and retrieval limits in the same file.
-
-Install the tokenizer extra, start Ollama, and run `meta-screening init`
-to set your NCBI contact email and optional API key. Prepare the
-[PMC lookup](#choose-an-oa-index) and the
-[Llama 3 tokenizer](../README.md#model-and-data-access) used for export
-token counts. The example uses Qwen, separate from the primary Nemotron build.
-
-```bash
-ollama pull qwen2.5:14b
-meta-screening doctor --config topic.yaml
-meta-screening generate qwen2.5:14b --config topic.yaml --output-dir runs/sleep-apnea
-```
-
-The YAML caps the search at 25 target reviews. Yields depend on available
-reviews, eligible candidates, and split coverage. A successful run saves
-`generation.yaml`, `raw.csv`, the three `splits/*_clean.parquet` files,
-`splits/run_provenance.json`, and `splits/audit_report.json`. Run
-[release curation](HF_DATASET_CARD.md) before redistributing article text.
+For a different biomedical topic, see
+[Configure a new topic](GENERATION_ABLATION.md#configure-a-new-topic).
 
 ## Prepare the cohort
 

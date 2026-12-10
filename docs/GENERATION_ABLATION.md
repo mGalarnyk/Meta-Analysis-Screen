@@ -86,3 +86,32 @@ python scripts/run_nemotron.py inspect --from-run runs/paired-001/nemotron \
 For live diagnosis, `run_nemotron.py pilot` accepts the target PMID, topic,
 and candidate search cap. Use a fresh output directory and the same
 [NCBI and Ollama setup](../README.md#model-and-data-access).
+
+## Configure a new topic
+
+For a fresh build on the three benchmark topics, start from the
+[benchmark topic configuration](../configs/cardiology_three_topic.yaml).
+To see how to configure a different topic, save the
+[sleep apnea example YAML](../configs/sleep_apnea_example.yaml) as `topic.yaml`.
+It searches for meta-analyses on positive airway pressure for obstructive
+sleep apnea, a topic outside the published benchmark. Edit the topic name,
+question, PubMed query, required concept groups, and scope rules for your own
+topic. Set the review publication cutoff and retrieval limits in the same file.
+
+Install the tokenizer extra, start Ollama, and run `meta-screening init`
+to set your NCBI contact email and optional API key. Prepare the
+[PMC lookup](INFERENCE.md#choose-an-oa-index) and the
+[Llama 3 tokenizer](../README.md#model-and-data-access) used for export
+token counts. The example uses Qwen 2.5 14B.
+
+```bash
+ollama pull qwen2.5:14b
+meta-screening doctor --config topic.yaml
+meta-screening generate qwen2.5:14b --config topic.yaml --output-dir runs/sleep-apnea
+```
+
+The YAML caps the search at 25 target reviews. Yields depend on available
+reviews, eligible candidates, and split coverage. A successful run saves
+`generation.yaml`, `raw.csv`, the three `splits/*_clean.parquet` files,
+`splits/run_provenance.json`, and `splits/audit_report.json`. Run
+[release curation](HF_DATASET_CARD.md) before redistributing article text.
