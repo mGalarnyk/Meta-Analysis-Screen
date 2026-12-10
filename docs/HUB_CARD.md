@@ -47,12 +47,29 @@ preventive cardiology, cardio-oncology, and pharmacology. Each row pairs a
 review-specific research question with a candidate paper from PubMed Central
 (PMC) Open Access and a citation label.
 
-[Python package](https://pypi.org/project/meta-analysis-screen/) ·
-[Source code](https://github.com/mGalarnyk/Meta-Analysis-Screen) ·
-[Screening guide](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md) ·
-[Citation](#licensing-and-citation)
+[Browse Nemotron](https://huggingface.co/datasets/roymgabriel/meta-analysis-screen-dataset/viewer/nemotron/validation) ·
+[Browse Qwen](https://huggingface.co/datasets/roymgabriel/meta-analysis-screen-dataset/viewer/qwen/validation) ·
+[PyPI package](https://pypi.org/project/meta-analysis-screen/) ·
+[Source code](https://github.com/mGalarnyk/Meta-Analysis-Screen)
 
-## Choose a cohort
+## Quickstart
+
+With Python 3.10 or later, install the package from PyPI and download the
+Nemotron validation split.
+
+```bash
+python -m pip install meta-analysis-screen
+meta-screening download --cohort nemotron --local-dir benchmark
+```
+
+The 122 validation pairs are saved to `benchmark/nemotron/validation_clean.parquet`.
+Add `--all-splits` for the full cohort or use `--cohort qwen` for the second
+cohort. Downloads run without a Hugging Face account or model server.
+
+[Inspect and export two candidates](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/DEMO.md#inspect-and-export-two-candidates) or
+[screen them with your model](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/DEMO.md#run-two-live-predictions).
+
+## Cohorts and splits
 
 | Configuration | Train | Validation | Test | Total pairs | Target reviews |
 |---|---:|---:|---:|---:|---:|
@@ -64,40 +81,6 @@ ablation. Each has its own review and candidate pool. Compare text inputs on
 the same pairs within a cohort. Counts by label and file checksums are in the
 [Nemotron manifest](nemotron/release_manifest.json) and
 [Qwen manifest](qwen/release_manifest.json).
-
-## Load the data
-
-```bash
-python -m pip install meta-analysis-screen
-meta-screening download --cohort nemotron
-```
-
-The command downloads the validation split and records its revision and file
-hash. Add `--all-splits` for the full cohort or change `nemotron` to `qwen`.
-The same Parquet files can also be loaded with Hugging Face Datasets.
-
-```bash
-python -m pip install datasets
-```
-
-```python
-from datasets import load_dataset
-
-validation = load_dataset(
-    "roymgabriel/meta-analysis-screen-dataset",
-    "nemotron",
-    split="validation",
-    revision="aa9a4e1d727201a60325986ae75c1f0dbe03186f",
-)
-sample = validation.select_columns(["research_question", "title", "label"])[0]
-print(sample["research_question"])
-print(sample["title"])
-print(sample["label"])
-```
-
-The example pins the initial data revision. Use `qwen` for the second cohort.
-For local Parquet files and their checksums, see the
-[download instructions](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/DATASET.md#download-the-complete-bundle).
 
 ## Fields and labels
 

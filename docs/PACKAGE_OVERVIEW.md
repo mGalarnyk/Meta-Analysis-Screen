@@ -6,7 +6,6 @@ Compare how well language models prioritize papers using titles and abstracts,
 individual sections, or full text. Build new screening datasets from PubMed
 and PubMed Central (PMC) Open Access with the same toolkit.
 
-[Reviewer quickstart](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/DEMO.md) ·
 [Usage](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md) ·
 [Dataset](https://huggingface.co/datasets/roymgabriel/meta-analysis-screen-dataset) ·
 [Source](https://github.com/mGalarnyk/Meta-Analysis-Screen)
@@ -17,15 +16,13 @@ Use Python 3.10 or later. The package installs the `meta-screening` command.
 
 ```bash
 python -m pip install meta-analysis-screen
-meta-screening download --cohort nemotron
+meta-screening download --cohort nemotron --local-dir benchmark
 ```
 
-This saves the validation Parquet file to
-`data/hf/roymgabriel/meta-analysis-screen-dataset/nemotron/`. Each row includes
-a review question, candidate sections, and a citation label. Use
-`--all-splits` for all 713 Nemotron pairs or `--cohort qwen` for the
-second cohort. Browsing and exporting downloaded rows uses the base
-package and works offline.
+The 122 validation pairs are saved to `benchmark/nemotron/validation_clean.parquet`.
+Add `--all-splits` for the full cohort or use `--cohort qwen` for the second
+cohort. Follow the [reviewer quickstart](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/DEMO.md#inspect-and-export-two-candidates)
+to inspect document sections and export two candidate rows.
 
 ## Screen papers or build a dataset
 
@@ -35,13 +32,13 @@ Install the tokenizer extra for screening or a build that records token counts.
 python -m pip install "meta-analysis-screen[tokenizer]"
 ```
 
-- **Screen a cohort.** Use `meta-screening screen` with an OpenAI-compatible
-  model server to score candidate papers for human review.
-  [Try two validation pairs](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md#rehearse-on-validation).
+- **Screen papers.** Use `meta-screening screen` with an OpenAI-compatible
+  model server. Choose `title_abstract`, `methods`, or `full_text` with
+  `--candidate-text-col`. [Screen two candidates](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/DEMO.md#run-two-live-predictions).
 - **Build a dataset.** Use `meta-screening generate` with an Ollama model tag
   to create review questions, retrieve papers, and export sectioned Parquet
   splits with audit reports.
-  [Build with a model of your choice](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md#generate-with-another-ollama-model).
+  [Build a dataset for a new topic](https://github.com/mGalarnyk/Meta-Analysis-Screen/blob/main/docs/INFERENCE.md#configure-a-new-topic).
 
 ## License
 
